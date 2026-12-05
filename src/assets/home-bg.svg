@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="1600" height="900" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="px" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#0a1d3a"/>
+      <rect width="1" height="1" fill="#102a4f"/>
+      <rect x="2" y="2" width="1" height="1" fill="#102a4f"/>
+    </pattern>
+  </defs>
+  <!-- sky / room -->
+  <rect width="320" height="180" fill="#0a1d3a"/>
+  <rect width="320" height="180" fill="url(#px)" opacity="0.7"/>
+
+  <!-- back wall tiles -->
+  <g fill="#153a66">
+    <rect x="0" y="20" width="320" height="1"/>
+    <rect x="0" y="45" width="320" height="1"/>
+    <rect x="0" y="70" width="320" height="1"/>
+    <rect x="0" y="95" width="320" height="1"/>
+  </g>
+  <g fill="#102a4f">
+    <rect x="20" y="20" width="1" height="75"/>
+    <rect x="60" y="20" width="1" height="75"/>
+    <rect x="100" y="20" width="1" height="75"/>
+    <rect x="140" y="20" width="1" height="75"/>
+    <rect x="180" y="20" width="1" height="75"/>
+    <rect x="220" y="20" width="1" height="75"/>
+    <rect x="260" y="20" width="1" height="75"/>
+    <rect x="300" y="20" width="1" height="75"/>
+  </g>
+
+  <!-- arcade glow lights -->
+  <g>
+    <rect x="40" y="10" width="24" height="6" fill="#1f5a9a"/>
+    <rect x="42" y="12" width="20" height="2" fill="#7cb8f0"/>
+    <rect x="148" y="8" width="24" height="6" fill="#1f5a9a"/>
+    <rect x="150" y="10" width="20" height="2" fill="#c7e6ff"/>
+    <rect x="256" y="10" width="24" height="6" fill="#1f5a9a"/>
+    <rect x="258" y="12" width="20" height="2" fill="#7cb8f0"/>
+  </g>
+
+  <!-- floor -->
+  <rect x="0" y="118" width="320" height="62" fill="#153a66"/>
+  <g fill="#102a4f">
+    <rect x="0" y="130" width="320" height="1"/>
+    <rect x="0" y="145" width="320" height="1"/>
+    <rect x="0" y="165" width="320" height="1"/>
+  </g>
+  <g fill="#0a1d3a" opacity="0.6">
+    <rect x="30" y="118" width="1" height="62"/>
+    <rect x="90" y="118" width="1" height="62"/>
+    <rect x="160" y="118" width="1" height="62"/>
+    <rect x="230" y="118" width="1" height="62"/>
+    <rect x="290" y="118" width="1" height="62"/>
+  </g>
+
+  <!-- ping pong table (side view, pixel) -->
+  <!-- table shadow -->
+  <ellipse cx="160" cy="142" rx="118" ry="10" fill="#06162d" opacity="0.55"/>
+  <!-- table legs -->
+  <rect x="74" y="112" width="6" height="28" fill="#163d6a"/>
+  <rect x="240" y="112" width="6" height="28" fill="#163d6a"/>
+  <rect x="66" y="136" width="22" height="4" fill="#1f5a9a"/>
+  <rect x="232" y="136" width="22" height="4" fill="#1f5a9a"/>
+  <rect x="78" y="122" width="164" height="4" fill="#163d6a"/>
+  <!-- table top (flat side view) -->
+  <rect x="44" y="104" width="232" height="10" fill="#1f5a9a"/>
+  <rect x="46" y="106" width="228" height="6" fill="#2a6fba"/>
+  <rect x="44" y="104" width="232" height="2" fill="#9fd3ff"/>
+  <rect x="44" y="112" width="232" height="2" fill="#163d6a"/>
+  <!-- table end edges -->
+  <rect x="42" y="104" width="2" height="10" fill="#7cb8f0"/>
+  <rect x="276" y="104" width="2" height="10" fill="#7cb8f0"/>
+  <!-- center line on top surface -->
+  <rect x="159" y="106" width="2" height="6" fill="#d8f1ff"/>
+
+  <!-- net drawn by overlay canvas for crispness -->
+
+  <!-- paddles and ball are drawn dynamically by the home screen canvas -->
+
+  <!-- score hint on wall -->
+  <g fill="#1f5a9a" font-family="monospace" font-size="10">
+    <text x="120" y="52" fill="#1f5a9a">11</text>
+    <text x="156" y="52" fill="#1f5a9a">:</text>
+    <text x="176" y="52" fill="#1f5a9a">09</text>
+  </g>
+
+  <!-- vignette corners -->
+  <radialGradient id="vig" cx="50%" cy="45%" r="70%">
+    <stop offset="0%" stop-color="#0a1d3a" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#0a1d3a" stop-opacity="0.55"/>
+  </radialGradient>
+  <rect width="320" height="180" fill="url(#vig)"/>
+</svg>
