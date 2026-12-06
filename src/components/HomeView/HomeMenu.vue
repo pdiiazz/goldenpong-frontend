@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import AppMenuButton from '@/components/ui/AppMenuButton.vue'
+
+const router = useRouter()
 </script>
 
 <template>
   <nav class="home-menu" aria-label="Menú principal">
-    <AppMenuButton label="Jugar" />
+    <AppMenuButton label="Jugar" @click="router.push('/jugar')" />
     <AppMenuButton label="Rankings" />
   </nav>
 </template>
