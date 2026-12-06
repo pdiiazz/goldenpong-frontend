@@ -56,7 +56,7 @@ function handleKeydown(event: KeyboardEvent) {
 async function submit() {
   if (submitting.value) return
   if (!password.value.trim()) {
-    errorMessage.value = 'Introduce la contraseña.'
+    errorMessage.value = 'Introduce la credencial.'
     inputRef.value?.focus()
     return
   }
@@ -69,14 +69,14 @@ async function submit() {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       if (error.response?.status === 401) {
-        errorMessage.value = 'Contraseña incorrecta.'
+        errorMessage.value = 'Credencial incorrecta.'
       } else if (error.response?.status === 404) {
-        errorMessage.value = 'Este jugador ya no está disponible.'
+        errorMessage.value = 'Jugador no disponible.'
       } else {
-        errorMessage.value = 'No se pudo verificar la contraseña.'
+        errorMessage.value = 'No se pudo comprobar la credencial.'
       }
     } else {
-      errorMessage.value = 'No se pudo verificar la contraseña.'
+      errorMessage.value = 'No se pudo comprobar la credencial.'
     }
     password.value = ''
     await nextTick()
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
           </div>
 
           <form class="dialog__form" @submit.prevent="submit">
-            <label class="dialog__label" :for="inputId">Contraseña</label>
+            <label class="dialog__label" :for="inputId">Credencial</label>
             <div class="dialog__password-row">
               <input
                 :id="inputId"
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
                 :type="showPassword ? 'text' : 'password'"
                 maxlength="50"
                 autocomplete="current-password"
-                placeholder="Escribe tu contraseña"
+                placeholder="Escribe tu credencial"
                 :disabled="submitting"
               />
               <button
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
 }
 
 .dialog--p2 {
-  border-top-color: #e6a94c;
+  border-top-color: #e84c4c;
 }
 
 .dialog--nudge {

@@ -7,8 +7,10 @@ import CreatePlayerDialog from '@/components/PlayView/CreatePlayerDialog.vue'
 import PasswordDialog from '@/components/PlayView/PasswordDialog.vue'
 import PlayerSlot from '@/components/PlayView/PlayerSlot.vue'
 import AppMenuButton from '@/components/ui/AppMenuButton.vue'
+import { useMatchSessionStore } from '@/stores/matchSession'
 
 const router = useRouter()
+const matchSession = useMatchSessionStore()
 
 const players = ref<Player[]>([])
 const loading = ref(false)
@@ -101,7 +103,13 @@ function startCountdown() {
     clearTimers()
     phase.value = 'go'
     goTimeout = window.setTimeout(() => {
-      router.push('/partida')
+      if (slot1Selected.value && slot2Selected.value) {
+        matchSession.startNewMatch(
+          { id: slot1Selected.value.id, name: slot1Selected.value.name },
+          { id: slot2Selected.value.id, name: slot2Selected.value.name },
+        )
+        router.push('/partida')
+      }
     }, 1000)
   }, 1000)
 }
@@ -135,6 +143,8 @@ watch(
 )
 
 onMounted(() => {
+  // Si quedó una partida a medias en localStorage, se descarta al volver a la lobby.
+  matchSession.discardUnfinishedSession()
   window.addEventListener('keydown', handleKeydown)
   loadPlayers()
 })

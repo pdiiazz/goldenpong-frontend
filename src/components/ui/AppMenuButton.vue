@@ -112,10 +112,11 @@ withDefaults(
 
 .menu-btn--danger {
   background: #7a1f1f;
+  border-color: #121720;
   box-shadow:
     inset 3px 3px 0 #c0392b,
     inset -3px -3px 0 #4a0f0f,
-    0 4px 0 #2a0808,
+    0 4px 0 #121720,
     0 5px 0 rgba(0, 0, 0, 0.25);
 }
 
@@ -195,7 +196,7 @@ withDefaults(
   box-shadow:
     inset 3px 3px 0 #c0392b,
     inset -3px -3px 0 #4a0f0f,
-    0 1px 0 #2a0808,
+    0 1px 0 #121720,
     0 2px 0 rgba(0, 0, 0, 0.25);
 }
 

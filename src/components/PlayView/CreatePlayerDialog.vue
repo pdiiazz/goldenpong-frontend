@@ -66,18 +66,18 @@ async function submit() {
   }
 
   if (!password.value.trim()) {
-    errorMessage.value = 'Escribe una contraseña.'
+    errorMessage.value = 'Escribe una credencial.'
     return
   }
 
   if (!confirmPassword.value.trim()) {
-    errorMessage.value = 'Confirma la contraseña.'
+    errorMessage.value = 'Confirma la credencial.'
     confirmInputRef.value?.focus()
     return
   }
 
   if (password.value !== confirmPassword.value) {
-    errorMessage.value = 'Las contraseñas no coinciden.'
+    errorMessage.value = 'Las credenciales no coinciden.'
     confirmInputRef.value?.focus()
     return
   }
@@ -96,7 +96,7 @@ async function submit() {
       if (typeof data === 'string' && data.trim()) {
         errorMessage.value = data.trim()
       } else if (error.response?.status === 400) {
-        errorMessage.value = 'Datos no válidos (máximo 50 caracteres).'
+        errorMessage.value = 'Datos incorrectos (hasta 50 caracteres).'
       } else {
         errorMessage.value = 'No se pudo crear el jugador.'
       }
@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="dialog__field">
-              <label class="dialog__label" :for="`${baseId}-password`">Contraseña</label>
+              <label class="dialog__label" :for="`${baseId}-password`">Credencial</label>
               <div class="dialog__password-row">
                 <input
                   :id="`${baseId}-password`"
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
                   :type="showPassword ? 'text' : 'password'"
                   maxlength="50"
                   autocomplete="new-password"
-                  placeholder="Elige una contraseña"
+                  placeholder="Elige una credencial"
                   :disabled="submitting"
                 />
                 <button
@@ -193,7 +193,7 @@ onBeforeUnmount(() => {
 
             <div class="dialog__field">
               <label class="dialog__label" :for="`${baseId}-confirm-password`">
-                Confirmar contraseña
+                Confirmar credencial
               </label>
               <div class="dialog__password-row">
                 <input
@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
                   :type="showConfirmPassword ? 'text' : 'password'"
                   maxlength="50"
                   autocomplete="new-password"
-                  placeholder="Repite la contraseña"
+                  placeholder="Repite la credencial"
                   :disabled="submitting"
                 />
                 <button
@@ -274,7 +274,7 @@ onBeforeUnmount(() => {
 }
 
 .dialog--p2 {
-  border-top-color: #e6a94c;
+  border-top-color: #e84c4c;
 }
 
 .dialog--nudge {

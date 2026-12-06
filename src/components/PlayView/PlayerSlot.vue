@@ -109,10 +109,10 @@ function markReady() {
           <p v-if="loading" class="slot__empty">Cargando jugadores...</p>
           <p v-else-if="loadError" class="slot__empty slot__empty--error">Lista no disponible.</p>
           <p v-else-if="players.length === 0" class="slot__empty">
-            No hay jugadores todavía. Crea uno nuevo.
+            Sin jugadores de momento. Crea uno nuevo.
           </p>
           <p v-else-if="filteredPlayers.length === 0" class="slot__empty">
-            No se ha encontrado ningún jugador.
+            No se han encontrado jugadores.
           </p>
           <ul v-else class="slot__results">
             <li v-for="player in filteredPlayers" :key="player.id">
@@ -235,8 +235,8 @@ function markReady() {
 }
 
 .slot--p2 {
-  border-top-color: #e6a94c;
-  background: linear-gradient(to bottom, rgba(230, 169, 76, 0.07), transparent 44%);
+  border-top-color: #e84c4c;
+  background: linear-gradient(to bottom, rgba(232, 76, 76, 0.09), transparent 44%);
 }
 
 .slot__header {
@@ -269,7 +269,8 @@ function markReady() {
 }
 
 .slot__tag--p2 {
-  background: #f2be6b;
+  color: #fff5f5;
+  background: #e04444;
 }
 
 .slot__title {

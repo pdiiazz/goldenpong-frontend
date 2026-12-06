@@ -1,5 +1,5 @@
 export { http } from './http'
 export * from './types'
 export * from './rankingsApi'
-export * from './partidasApi'
+export * from './matchesApi'
 export * from './playersApi'
