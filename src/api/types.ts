@@ -1,14 +1,18 @@
-export interface Jugador {
-  id: number
-  nombre: string
+export type StandingsKind = 'points' | 'wins'
+
+// Fila del ranking de puntuadores (GET /api/standings/points).
+export interface PointsStanding {
+  position: number
+  name: string
+  totalPoints: number
 }
 
-export interface RankingItem {
-  posicion: number
-  jugador: Jugador
-  victorias: number
-  derrotas: number
-  puntos: number
+// Fila del ranking de partidas ganadas (GET /api/standings/wins).
+export interface WinsStanding {
+  position: number
+  name: string
+  gamesWon: number
+  gamesLost: number
 }
 
 // Jugador tal y como lo devuelve el backend real (GET /api/players).

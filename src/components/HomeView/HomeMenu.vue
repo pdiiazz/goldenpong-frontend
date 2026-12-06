@@ -8,7 +8,7 @@ const router = useRouter()
 <template>
   <nav class="home-menu" aria-label="Menú principal">
     <AppMenuButton label="Jugar" @click="router.push('/jugar')" />
-    <AppMenuButton label="Rankings" />
+    <AppMenuButton label="Rankings" @click="router.push('/rankings')" />
   </nav>
 </template>
 
