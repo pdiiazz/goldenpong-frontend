@@ -1,48 +1,96 @@
-# goldenpong-app
+<p align="center">
+  <img src="./public/golden-pong-logo.png" alt="Golden Pong Logo" width="460" />
+</p>
 
-This template should help get you started developing with Vue 3 in Vite.
+<h3 align="center">Retro pixel-art 2-player table tennis web app</h3>
 
-## Recommended IDE Setup
+<p align="center">
+  Frontend client for <strong>Golden Pong</strong> — play local 1v1 matches on a single keyboard, manage player profiles, and track leaderboards.<br />
+  Looking for the REST API? Check out <a href="https://github.com/pdiiazz/goldenpong-backend"><strong>goldenpong-backend</strong></a>.
+</p>
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+---
 
-## Recommended Browser Setup
+## Features
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Local 1v1 Arcade Gameplay** — HTML5 Canvas pixel-art table tennis with rally acceleration, bounce physics, and retro sound effects.
+- **Official Match Rules** — First to **11 points** (win by 2), alternating serves, pause/resume support, and automatic session recovery on page reload.
+- **Player Accounts** — Register new players or verify existing ones with a password before starting a match.
+- **Leaderboards & CSV Export** — View top rankings by **total points** or **games won**, backed by CSV endpoints from the API.
 
-## Type Support for `.vue` Imports in TS
+## Controls
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+| Player / Action | Keys |
+| :--- | :--- |
+| **Player 1** (Left paddle) | `W` (Up) / `S` (Down) |
+| **Player 2** (Right paddle) | `↑` (Up) / `↓` (Down) |
+| **Pause / Resume** | `Space` or `Esc` |
 
-## Customize configuration
+## Tech Stack
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- **Framework:** [Vue 3](https://vuejs.org/) (Composition API + `<script setup>`) & [TypeScript](https://www.typescriptlang.org/)
+- **Build Tool:** [Vite](https://vite.dev/)
+- **State & Routing:** [Pinia](https://pinia.vuejs.org/) & [Vue Router](https://router.vuejs.org/)
+- **HTTP Client:** [Axios](https://axios-http.com/)
+- **Linting & Formatting:** [Oxlint](https://oxc.rs/), [ESLint](https://eslint.org/), and [Prettier](https://prettier.io/)
 
-## Project Setup
+## Prerequisites
 
-```sh
-pnpm install
-```
+- **Node.js** `^22.18.0` or `>=24.12.0`
+- **[pnpm](https://pnpm.io/)** (`npm install -g pnpm` or `corepack enable`)
+- **[Golden Pong Backend](https://github.com/pdiiazz/goldenpong-backend)** running locally (defaults to `http://localhost:8080`)
 
-### Compile and Hot-Reload for Development
+## Getting Started
 
-```sh
-pnpm dev
-```
+1. **Clone the repository:**
 
-### Type-Check, Compile and Minify for Production
+   ```bash
+   git clone https://github.com/pdiiazz/goldenpong-frontend.git
+   cd goldenpong-frontend
+   ```
 
-```sh
-pnpm build
-```
+2. **Install dependencies:**
 
-### Lint with [ESLint](https://eslint.org/)
+   ```bash
+   pnpm i
+   ```
 
-```sh
-pnpm lint
+3. **(Optional) Configure environment variables:**
+
+   By default, the app connects to `http://localhost:8080/api`. To point to another backend URL, create a `.env` file in the project root:
+
+   ```env
+   VITE_API_URL=http://localhost:8080/api
+   ```
+
+4. **Start the development server:**
+
+   ```bash
+   pnpm dev
+   ```
+
+   Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `pnpm dev` | Start Vite dev server with hot-reload (`http://localhost:5173`) |
+| `pnpm build` | Type-check and build the app for production into `dist/` |
+| `pnpm preview` | Locally preview the production build |
+| `pnpm type-check` | Run `vue-tsc` TypeScript validation |
+| `pnpm lint` | Run Oxlint and ESLint with auto-fix |
+| `pnpm format` | Format `src/` files with Prettier |
+
+## Project Structure
+
+```text
+src/
+├── api/          # Axios instance & API modules (players, matches, rankings)
+├── assets/       # Global styles, retro fonts & SVG backgrounds
+├── components/   # UI & Canvas game components grouped by view
+├── router/       # Vue Router routes (/, /jugar, /partida, /rankings)
+├── stores/       # Pinia stores (active match session & persistence)
+├── utils/        # Web Audio API sound effects & helpers
+└── views/        # Main pages (HomeView, PlayView, MatchView, RankingsView)
 ```
