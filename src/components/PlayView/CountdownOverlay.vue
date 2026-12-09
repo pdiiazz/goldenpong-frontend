@@ -22,11 +22,11 @@ const colorClass = computed(() => {
 <template>
   <Teleport to="body">
     <div class="countdown" role="dialog" aria-modal="true" aria-live="assertive">
-      <p v-if="phase === 'go'" class="countdown__go">¡A jugar!</p>
+      <p v-if="phase === 'go'" class="countdown__go">Let's Play!</p>
       <p v-else class="countdown__number" :class="colorClass">{{ count }}</p>
 
       <div v-if="phase === 'countdown'" class="countdown__cancel">
-        <AppMenuButton label="Cancelar" size="sm" variant="danger" @click="emit('cancel')" />
+        <AppMenuButton label="Cancel" size="sm" variant="danger" @click="emit('cancel')" />
       </div>
     </div>
   </Teleport>

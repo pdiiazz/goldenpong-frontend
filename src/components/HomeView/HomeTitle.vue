@@ -97,7 +97,7 @@ defineProps<{
   paint-order: stroke fill;
   transform: perspective(700px) rotateX(12deg);
   transform-origin: center bottom;
-  /* Grosor + relieve posterior (estilo logo Minecraft) */
+  /* Depth + back extrusion (Minecraft logo style) */
   text-shadow:
     2px 0 0 #6a4410,
     -2px 0 0 #6a4410,

@@ -20,11 +20,11 @@ const podiumItems = computed(() =>
   })),
 )
 
-const primaryUnit = computed(() => (props.mode === 'points' ? 'pts' : 'V'))
+const primaryUnit = computed(() => (props.mode === 'points' ? 'pts' : 'W'))
 </script>
 
 <template>
-  <section class="podium" aria-label="Podio Top 3">
+  <section class="podium" aria-label="Top 3 Podium">
     <article
       v-for="item in podiumItems"
       :key="`${item.tier}-${item.entry.position}-${item.entry.name}`"
@@ -33,7 +33,7 @@ const primaryUnit = computed(() => (props.mode === 'points' ? 'pts' : 'V'))
     >
       <div class="podium__card">
         <div class="podium__emblem" aria-hidden="true">
-          <!-- Corona pixelada para el 1º -->
+          <!-- Pixel crown for 1st place -->
           <svg v-if="item.tier === 'gold'" viewBox="0 0 16 12" class="podium__crown">
             <rect x="1" y="2" width="2" height="6" fill="#f6da7a" />
             <rect x="7" y="1" width="2" height="7" fill="#fff4a8" />
@@ -46,7 +46,7 @@ const primaryUnit = computed(() => (props.mode === 'points' ? 'pts' : 'V'))
             <rect x="11" y="8" width="2" height="2" fill="#5ce08b" />
           </svg>
 
-          <!-- Medalla pixelada para 2º (plata) y 3º (bronce) -->
+          <!-- Pixel medal for 2nd (silver) and 3rd (bronze) place -->
           <svg v-else viewBox="0 0 14 16" class="podium__medal">
             <rect x="3" y="0" width="3" height="5" fill="#2c6eb5" />
             <rect x="8" y="0" width="3" height="5" fill="#4fa8e8" />
@@ -103,7 +103,7 @@ const primaryUnit = computed(() => (props.mode === 'points' ? 'pts' : 'V'))
             v-if="mode === 'wins' && item.entry.secondaryValue !== undefined"
             class="podium__secondary"
           >
-            {{ item.entry.secondaryValue }} D
+            {{ item.entry.secondaryValue }} L
           </span>
         </div>
       </div>

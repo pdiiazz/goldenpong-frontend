@@ -27,13 +27,13 @@ const exportError = ref<string | null>(null)
 const tabs: ReadonlyArray<{ id: StandingsKind; label: string; subtitle: string }> = [
   {
     id: 'points',
-    label: 'Mejores puntuadores',
-    subtitle: 'Top 20 · Puntos totales',
+    label: 'Top Scorers',
+    subtitle: 'Top 20 · Total Points',
   },
   {
     id: 'wins',
-    label: 'Partidas ganadas',
-    subtitle: 'Top 20 · Victorias totales',
+    label: 'Games Won',
+    subtitle: 'Top 20 · Total Wins',
   },
 ]
 
@@ -67,7 +67,7 @@ async function loadRankings() {
     pointsStandings.value = points
     winsStandings.value = wins
   } catch {
-    loadError.value = 'No se pudieron cargar los rankings desde el servidor.'
+    loadError.value = 'Could not load rankings from the server.'
   } finally {
     loading.value = false
   }
@@ -93,7 +93,7 @@ async function handleExportCsv() {
   try {
     await downloadStandingsCsv(activeTab.value)
   } catch {
-    exportError.value = 'No se pudo descargar el archivo CSV.'
+    exportError.value = 'Could not download the CSV file.'
   } finally {
     exporting.value = false
   }
@@ -115,27 +115,27 @@ onMounted(() => {
     <div class="rankings__vignette" aria-hidden="true"></div>
 
     <div class="rankings__back">
-      <AppMenuButton label="Volver" size="sm" variant="primary" @click="goHome" />
+      <AppMenuButton label="Back" size="sm" variant="primary" @click="goHome" />
     </div>
 
     <div class="rankings__content">
       <header class="rankings__header">
         <h1 class="rankings__title">Rankings</h1>
-        <p class="rankings__subtitle">Tabla oficial · Top 20</p>
+        <p class="rankings__subtitle">Official Leaderboard · Top 20</p>
       </header>
 
       <div v-if="loadError" class="rankings__error" role="alert">
         <p>{{ loadError }}</p>
         <div class="rankings__error-action">
-          <AppMenuButton label="Reintentar" size="sm" variant="secondary" @click="loadRankings" />
+          <AppMenuButton label="Retry" size="sm" variant="secondary" @click="loadRankings" />
         </div>
       </div>
 
-      <section class="rankings__board" aria-label="Tablas de ranking">
+      <section class="rankings__board" aria-label="Ranking tables">
         <div
           class="rankings__tabs"
           role="tablist"
-          aria-label="Tipo de ranking"
+          aria-label="Ranking type"
           @keydown="handleTabKeydown"
         >
           <button
@@ -166,13 +166,13 @@ onMounted(() => {
               <h2 class="rankings__panel-title">{{ currentTabMeta.subtitle }}</h2>
               <span v-if="!loading && !loadError" class="rankings__count">
                 {{ activeEntries.length }}
-                {{ activeEntries.length === 1 ? 'jugador' : 'jugadores' }}
+                {{ activeEntries.length === 1 ? 'player' : 'players' }}
               </span>
             </div>
 
             <div class="rankings__export">
               <AppMenuButton
-                :label="exporting ? 'Exportando...' : 'Exportar CSV'"
+                :label="exporting ? 'Exporting...' : 'Export CSV'"
                 size="sm"
                 variant="success"
                 :disabled="loading || exporting || activeEntries.length === 0"
@@ -185,11 +185,11 @@ onMounted(() => {
             {{ exportError }}
           </div>
 
-          <div v-if="loading" class="rankings__state" role="status">Cargando rankings...</div>
+          <div v-if="loading" class="rankings__state" role="status">Loading rankings...</div>
 
           <div v-else-if="!loadError && activeEntries.length === 0" class="rankings__state">
-            <p class="rankings__empty-title">No hay jugadores en el ranking por ahora.</p>
-            <p class="rankings__empty-hint">Juega una partida para estrenar el podio.</p>
+            <p class="rankings__empty-title">No players on the leaderboard yet.</p>
+            <p class="rankings__empty-hint">Play a match to claim the podium.</p>
           </div>
 
           <template v-else-if="activeEntries.length > 0">

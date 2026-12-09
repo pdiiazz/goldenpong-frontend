@@ -177,8 +177,8 @@ onBeforeUnmount(() => {
             <rect x="7" y="8" width="2" height="2" fill="#e84c4c" />
             <rect x="11" y="8" width="2" height="2" fill="#5ce08b" />
           </svg>
-          <span class="victory-dialog__eyebrow">Fin de la partida</span>
-          <h2 :id="titleId" class="victory-dialog__title">¡{{ winnerPlayer.name }} gana!</h2>
+          <span class="victory-dialog__eyebrow">Match Over</span>
+          <h2 :id="titleId" class="victory-dialog__title">{{ winnerPlayer.name }} wins!</h2>
         </header>
 
         <div class="victory-dialog__body">
@@ -199,13 +199,13 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- Estado del guardado transaccional -->
+          <!-- Transactional save status -->
           <div
             v-if="saveStatus === 'saving'"
             class="victory-dialog__status victory-dialog__status--saving"
             role="status"
           >
-            Guardando partida en el servidor...
+            Saving match to server...
           </div>
 
           <div
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
             class="victory-dialog__status victory-dialog__status--saved"
             role="status"
           >
-            Partida guardada correctamente.
+            Match saved successfully.
           </div>
 
           <div
@@ -222,20 +222,20 @@ onBeforeUnmount(() => {
             role="alert"
           >
             <p class="victory-dialog__error-msg">
-              {{ saveError ?? 'No se pudo guardar la partida en el servidor.' }}
+              {{ saveError ?? 'Could not save the match to the server.' }}
             </p>
             <p class="victory-dialog__error-sub">
-              El resultado sigue protegido en local hasta que se confirme el guardado.
+              The result remains safely stored locally until saving is confirmed.
             </p>
             <div class="victory-dialog__error-actions">
               <AppMenuButton
-                label="Reintentar guardado"
+                label="Retry Save"
                 size="sm"
                 variant="primary"
                 @click="emit('retry-save')"
               />
               <AppMenuButton
-                label="Descartar y salir"
+                label="Discard & Exit"
                 size="sm"
                 variant="danger"
                 @click="emit('discard-and-lobby')"
@@ -243,10 +243,10 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <!-- Acciones posteriores al guardado -->
+          <!-- Post-save actions -->
           <div v-if="saveStatus !== 'error'" class="victory-dialog__actions">
             <AppMenuButton
-              label="Revancha"
+              label="Rematch"
               size="md"
               variant="success"
               :disabled="saveStatus !== 'saved'"
@@ -261,7 +261,7 @@ onBeforeUnmount(() => {
                 @click="emit('go-lobby')"
               />
               <AppMenuButton
-                label="Inicio"
+                label="Home"
                 size="md"
                 variant="neutral"
                 :disabled="saveStatus !== 'saved'"

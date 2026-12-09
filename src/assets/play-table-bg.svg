@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="1600" height="900" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
   <defs>
-    <!-- Sutil dither pixel para el suelo del gimnasio -->
+    <!-- Subtle pixel dither for the gym floor -->
     <pattern id="floorPx" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
       <rect width="8" height="8" fill="#061326"/>
       <rect x="0" y="0" width="8" height="1" fill="#081a33"/>
       <rect x="4" y="4" width="1" height="1" fill="#0a1f3d"/>
     </pattern>
-    <!-- Sutil textura de superficie mate de mesa de ping pong -->
+    <!-- Subtle matte ping pong table surface texture -->
     <pattern id="tablePx" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="4" fill="#0f2f5c"/>
       <rect x="0" y="0" width="1" height="1" fill="#123668"/>
       <rect x="2" y="2" width="1" height="1" fill="#0d2952"/>
     </pattern>
-    <!-- Entramado de la red central -->
+    <!-- Center net mesh -->
     <pattern id="netMesh" x="0" y="0" width="2" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="2" height="1" fill="#c7e6ff" opacity="0.55"/>
       <rect x="0" y="2" width="1" height="2" fill="#7cb8f0" opacity="0.35"/>
@@ -20,23 +20,23 @@
     </pattern>
   </defs>
 
-  <!-- Suelo alrededor de la mesa -->
+  <!-- Floor around the table -->
   <rect width="320" height="180" fill="url(#floorPx)"/>
 
-  <!-- Sombra proyectada por la mesa en el suelo -->
+  <!-- Shadow cast by the table on the floor -->
   <rect x="14" y="16" width="296" height="154" fill="#030a15" opacity="0.65"/>
 
-  <!-- Marco exterior / canto de la mesa -->
+  <!-- Outer frame / table edge -->
   <rect x="12" y="12" width="296" height="156" fill="#081933"/>
   <rect x="14" y="14" width="292" height="152" fill="#163e73"/>
 
-  <!-- Superficie principal de la mesa -->
+  <!-- Main table surface -->
   <rect x="16" y="16" width="288" height="148" fill="url(#tablePx)"/>
 
-  <!-- Brillo cenital suave en la mitad de la mesa -->
+  <!-- Soft overhead highlight in the middle of the table -->
   <rect x="22" y="22" width="276" height="136" fill="#1b4b8a" opacity="0.16"/>
 
-  <!-- Líneas blancas perimetrales de la mesa -->
+  <!-- White perimeter lines of the table -->
   <g fill="#c7e6ff" opacity="0.42">
     <rect x="18" y="18" width="284" height="2"/>
     <rect x="18" y="160" width="284" height="2"/>
@@ -44,32 +44,32 @@
     <rect x="300" y="18" width="2" height="144"/>
   </g>
 
-  <!-- Línea central horizontal (división de saque de dobles) -->
+  <!-- Horizontal center line (doubles service division) -->
   <rect x="20" y="89" width="280" height="2" fill="#c7e6ff" opacity="0.22"/>
 
-  <!-- Sombras sutiles de la red sobre la mesa -->
+  <!-- Subtle net shadows on the table -->
   <rect x="162" y="16" width="5" height="148" fill="#051124" opacity="0.42"/>
   <rect x="167" y="16" width="3" height="148" fill="#051124" opacity="0.2"/>
 
-  <!-- Postes / pinzas de la red arriba y abajo -->
+  <!-- Top and bottom net posts / clamps -->
   <g>
-    <!-- Poste superior -->
+    <!-- Top post -->
     <rect x="157" y="6" width="6" height="8" fill="#1f5a9a"/>
     <rect x="158" y="7" width="4" height="6" fill="#5aa0e6"/>
     <rect x="158" y="7" width="4" height="2" fill="#c7e6ff"/>
-    <!-- Poste inferior -->
+    <!-- Bottom post -->
     <rect x="157" y="166" width="6" height="8" fill="#1f5a9a"/>
     <rect x="158" y="167" width="4" height="6" fill="#5aa0e6"/>
     <rect x="158" y="167" width="4" height="2" fill="#c7e6ff"/>
   </g>
 
-  <!-- Red vertical centrada en x=160 -->
+  <!-- Vertical net centered at x=160 -->
   <rect x="158" y="14" width="4" height="152" fill="#0b2242" opacity="0.7"/>
   <rect x="159" y="14" width="2" height="152" fill="url(#netMesh)"/>
-  <!-- Cinta superior blanca de la red (borde en vista cenital) -->
+  <!-- White top tape of the net (edge in top-down view) -->
   <rect x="159" y="14" width="2" height="152" fill="#d8f1ff" opacity="0.32"/>
 
-  <!-- Pelotita dorada de ping pong sobre la mesa (esquina superior izquierda) -->
+  <!-- Golden ping pong ball on the table (top-left corner) -->
   <g transform="translate(42, 42)" opacity="0.9">
     <rect x="2" y="4" width="4" height="3" fill="#051124" opacity="0.55"/>
     <rect x="1" y="1" width="4" height="4" fill="#b8871a"/>

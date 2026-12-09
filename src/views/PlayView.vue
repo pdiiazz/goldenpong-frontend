@@ -41,7 +41,7 @@ async function loadPlayers() {
   try {
     players.value = await getPlayers()
   } catch {
-    loadError.value = 'No se pudieron cargar los jugadores.'
+    loadError.value = 'Could not load players.'
   } finally {
     loading.value = false
   }
@@ -141,7 +141,7 @@ function startCountdown() {
           { id: slot1Selected.value.id, name: slot1Selected.value.name },
           { id: slot2Selected.value.id, name: slot2Selected.value.name },
         )
-        router.push('/partida')
+        router.push('/match')
       }
     }, 1000)
   }, 1000)
@@ -176,7 +176,7 @@ watch(
 )
 
 onMounted(() => {
-  // Si quedó una partida a medias en localStorage, se descarta al volver a la lobby.
+  // If an unfinished match remained in localStorage, discard it when returning to the lobby.
   matchSession.discardUnfinishedSession()
   window.addEventListener('keydown', handleKeydown)
   loadPlayers()
@@ -195,18 +195,18 @@ onBeforeUnmount(() => {
     <div class="play__vignette" aria-hidden="true"></div>
 
     <div class="play__back">
-      <AppMenuButton label="Volver" size="sm" variant="primary" @click="goHome" />
+      <AppMenuButton label="Back" size="sm" variant="primary" @click="goHome" />
     </div>
 
     <div class="play__content">
       <header class="play__header">
-        <h1 class="play__title">Elegir Jugadores</h1>
+        <h1 class="play__title">Select Players</h1>
       </header>
 
       <div v-if="loadError" class="play__error" role="alert">
         <p>{{ loadError }}</p>
         <div class="play__error-action">
-          <AppMenuButton label="Reintentar" size="sm" variant="secondary" @click="loadPlayers" />
+          <AppMenuButton label="Retry" size="sm" variant="secondary" @click="loadPlayers" />
         </div>
       </div>
 
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         <PlayerSlot
           v-model:selected="slot1Selected"
           v-model:ready="slot1Ready"
-          title="Jugador 1"
+          title="Player 1"
           tag="P1"
           accent="p1"
           :players="players"
@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
         <PlayerSlot
           v-model:selected="slot2Selected"
           v-model:ready="slot2Ready"
-          title="Jugador 2"
+          title="Player 2"
           tag="P2"
           accent="p2"
           :players="players"
@@ -248,13 +248,13 @@ onBeforeUnmount(() => {
         />
       </div>
 
-      <p class="play__hint">Ambos jugadores deben pulsar «Listo» para empezar.</p>
+      <p class="play__hint">Both players must press "Ready" to start.</p>
     </div>
 
     <PasswordDialog
       v-if="pendingAuth"
       :player="pendingAuth.player"
-      :slot-title="pendingAuth.slot === 1 ? 'Jugador 1' : 'Jugador 2'"
+      :slot-title="pendingAuth.slot === 1 ? 'Player 1' : 'Player 2'"
       :accent="pendingAuth.slot === 1 ? 'p1' : 'p2'"
       @verified="handlePlayerVerified"
       @close="pendingAuth = null"
@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
 
     <CreatePlayerDialog
       v-if="creatingForSlot !== null"
-      :slot-title="creatingForSlot === 1 ? 'Jugador 1' : 'Jugador 2'"
+      :slot-title="creatingForSlot === 1 ? 'Player 1' : 'Player 2'"
       :accent="creatingForSlot === 1 ? 'p1' : 'p2'"
       @created="handlePlayerCreated"
       @close="creatingForSlot = null"
@@ -271,7 +271,7 @@ onBeforeUnmount(() => {
     <EditPlayerDialog
       v-if="editingSlot"
       :player="editingSlot.player"
-      :slot-title="editingSlot.slot === 1 ? 'Jugador 1' : 'Jugador 2'"
+      :slot-title="editingSlot.slot === 1 ? 'Player 1' : 'Player 2'"
       :accent="editingSlot.slot === 1 ? 'p1' : 'p2'"
       @updated="handlePlayerUpdated"
       @deleted="handlePlayerDeleted"
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
     radial-gradient(ellipse 85% 65% at 50% 42%, #133566 0%, #0a1d3a 62%, #061428 100%);
 }
 
-/* Mesa de ping pong vista desde arriba difuminada, estática */
+/* Static blurred top-down ping pong table */
 .play__court {
   position: fixed;
   inset: -28px;

@@ -105,7 +105,7 @@ function restartMatch(): void {
 
 function abandonMatch(): void {
   matchSession.clearSession()
-  router.push('/jugar')
+  router.push('/play')
 }
 
 async function persistFinishedMatch(): Promise<void> {
@@ -119,7 +119,7 @@ async function persistFinishedMatch(): Promise<void> {
   try {
     await createMatch(payload)
     saveStatus.value = 'saved'
-    // Solo se limpia localStorage cuando el backend confirma el guardado.
+    // Only clear localStorage once the backend confirms the save.
     matchSession.clearSession()
   } catch (error) {
     saveStatus.value = 'error'
@@ -127,12 +127,12 @@ async function persistFinishedMatch(): Promise<void> {
       if (typeof error.response?.data === 'string' && error.response.data.trim().length > 0) {
         saveError.value = error.response.data
       } else if (!error.response) {
-        saveError.value = 'No se pudo conectar con el servidor.'
+        saveError.value = 'Could not connect to the server.'
       } else {
-        saveError.value = `Error del servidor (${error.response.status}) al guardar la partida.`
+        saveError.value = `Server error (${error.response.status}) while saving the match.`
       }
     } else {
-      saveError.value = 'No se pudo guardar la partida.'
+      saveError.value = 'Could not save the match.'
     }
   }
 }
@@ -173,19 +173,19 @@ function handlePointScored(scorer: 1 | 2): void {
   playPointScored(muted.value)
 
   if (matchSession.isDeuce) {
-    showCallout('¡DEUCE!', 'gold', 1500)
+    showCallout('DEUCE!', 'gold', 1500)
   } else if (matchSession.matchPointPlayer !== null) {
-    showCallout('¡BOLA DE PARTIDO!', 'gold', 1500)
+    showCallout('MATCH POINT!', 'gold', 1500)
   } else {
     const scorerName = scorer === 1 ? p1.name : p2.name
-    showCallout(`¡Punto para ${scorerName}!`, scorer === 1 ? 'p1' : 'p2', 1200)
+    showCallout(`Point for ${scorerName}!`, scorer === 1 ? 'p1' : 'p2', 1200)
   }
 }
 
 function handleRematch(): void {
   if (!finishedSummary.value || saveStatus.value !== 'saved') return
   const { player1, player2 } = finishedSummary.value
-  // La partida anterior ya fue guardada y limpiada; iniciamos nueva partida limpia en localStorage.
+  // Previous match was already saved and cleared; start a fresh match in localStorage.
   matchSession.startNewMatch(player1, player2)
   finishedSummary.value = null
   saveStatus.value = 'saving'
@@ -198,11 +198,11 @@ function handleRematch(): void {
 
 function handleDiscardAndLobby(): void {
   matchSession.clearSession()
-  router.push('/jugar')
+  router.push('/play')
 }
 
 function handleGoLobby(): void {
-  router.push('/jugar')
+  router.push('/play')
 }
 
 function handleGoHome(): void {
@@ -232,12 +232,12 @@ function handleWindowBlur(): void {
 onMounted(() => {
   const { session, restoredFromReload } = matchSession.hydrateFromStorage()
   if (!session) {
-    void router.replace('/jugar')
+    void router.replace('/play')
     return
   }
 
   if (session.status === 'finished' && matchSession.winner !== null) {
-    // Partida terminada previamente cuyo guardado aún no se había confirmado.
+    // Previously finished match whose save has not been confirmed yet.
     enterFinishedState(
       {
         player1: session.player1,

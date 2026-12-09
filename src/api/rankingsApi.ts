@@ -13,8 +13,8 @@ const STANDINGS_ENDPOINTS: Record<StandingsKind, { path: string; filename: strin
 }
 
 /**
- * Parsea texto CSV compatible con RFC 4180 (comillas dobles escapadas, comas
- * dentro de campos entrecomillados y saltos CRLF/LF).
+ * Parses RFC 4180-compatible CSV text (escaped double quotes, commas
+ * inside quoted fields, and CRLF/LF line breaks).
  */
 export function parseCsv(raw: string): string[][] {
   const input = raw.startsWith('\uFEFF') ? raw.slice(1) : raw
@@ -74,7 +74,7 @@ export function parseCsv(raw: string): string[][] {
 function parseInteger(value: string | undefined, fieldName: string): number {
   const parsed = Number.parseInt((value ?? '').trim(), 10)
   if (Number.isNaN(parsed)) {
-    throw new Error(`Valor entero incorrecto en la columna "${fieldName}" del CSV.`)
+    throw new Error(`Invalid integer value in CSV column "${fieldName}".`)
   }
   return parsed
 }
@@ -96,7 +96,7 @@ export async function getPointsStandings(): Promise<PointsStanding[]> {
 
   return dataRows.map((cells) => {
     if (cells.length < 3) {
-      throw new Error('Formato inesperado en el CSV de puntos.')
+      throw new Error('Unexpected format in points standings CSV.')
     }
     return {
       position: parseInteger(cells[0], 'position'),
@@ -112,7 +112,7 @@ export async function getWinsStandings(): Promise<WinsStanding[]> {
 
   return dataRows.map((cells) => {
     if (cells.length < 4) {
-      throw new Error('Formato inesperado en el CSV de victorias.')
+      throw new Error('Unexpected format in wins standings CSV.')
     }
     return {
       position: parseInteger(cells[0], 'position'),

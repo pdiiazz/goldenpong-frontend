@@ -17,7 +17,7 @@ const emit = defineEmits<{
   (e: 'serve-launched'): void
 }>()
 
-// Escena lógica en cuadrícula pixel (múltiplos de 8px para textura tipo Minecraft).
+// Logical scene on a pixel grid (multiples of 8px for Minecraft-style textures).
 const TABLE_W = 1000
 const TABLE_H = 560
 const FLOOR_X = 76
@@ -25,8 +25,8 @@ const FLOOR_Y = 48
 const SCENE_W = TABLE_W + FLOOR_X * 2 // 1152
 const SCENE_H = TABLE_H + FLOOR_Y * 2 // 656
 
-// Parámetros de pista más exigente que el HTML de referencia.
-const PADDLE_H = 92 // ~16.4% de la altura de la mesa
+// More demanding court parameters than the reference HTML.
+const PADDLE_H = 92 // ~16.4% of table height
 const PADDLE_SPEED = 530
 const P1_HIT_X = 24
 const P2_HIT_X = TABLE_W - 24
@@ -126,8 +126,8 @@ function clearPressedKeys(): void {
 const SERVE_CORNER_OFFSET = 16
 
 function getServeCornerY(server: ServerSide): number {
-  // Saque reglamentario desde la esquina derecha de cada jugador:
-  // P1 (izquierda) saca desde abajo-izquierda; P2 (derecha) desde arriba-derecha.
+  // Official serve from each player's right corner:
+  // P1 (left) serves from bottom-left; P2 (right) serves from top-right.
   return server === 1 ? TABLE_H - PADDLE_H - SERVE_CORNER_OFFSET : SERVE_CORNER_OFFSET
 }
 
@@ -141,7 +141,7 @@ function prepareServe(server: ServerSide, centerPaddles = false): void {
     rightRecoil = 0
   }
 
-  // Colocar siempre la pala del sacador en su esquina de saque.
+  // Always position the server's paddle in their serve corner.
   const cornerY = getServeCornerY(server)
   if (server === 1) {
     leftY = cornerY
@@ -193,8 +193,8 @@ function computeSafeVy(fromX: number, fromY: number, dir: 1 | -1, speedX: number
   const clampedVy = clamp(desiredVy, minVy, maxVy)
   const projectedEndY = fromY + clampedVy * travelTime
 
-  // Si la bola sale pegada a la banda superior o inferior y se quedaría recorriendo
-  // ese mismo borde, la desviamos automáticamente hacia el interior de la mesa.
+  // If the ball leaves close to the top or bottom sideline and would hug
+  // that same edge, automatically deflect it inward toward the table.
   const topTrapLimit = SIDE_EDGE_MARGIN + EDGE_TRAP_ZONE
   const bottomTrapLimit = TABLE_H - SIDE_EDGE_MARGIN - EDGE_TRAP_ZONE
 
@@ -278,7 +278,7 @@ function handlePaddleBounce(paddleY: number, paddleVelocity: number, dir: 1 | -1
 function stepPhysics(dt: number): void {
   idleClock += dt
 
-  // Actualizar efectos aunque esté en saque.
+  // Update effects even while waiting for a serve.
   leftRecoil = Math.max(0, leftRecoil - dt * 8.5)
   rightRecoil = Math.max(0, rightRecoil - dt * 8.5)
 
@@ -314,7 +314,7 @@ function stepPhysics(dt: number): void {
 
   if (props.paused || props.finished) return
 
-  // Movimiento de palas (mientras se espera el saque, la pala del sacador permanece en su esquina).
+  // Paddle movement (while waiting to serve, the server's paddle stays in its corner).
   const leftUp = Boolean(keys['w'])
   const leftDown = Boolean(keys['s'])
   const rightUp = Boolean(keys['arrowup'])
@@ -341,7 +341,7 @@ function stepPhysics(dt: number): void {
   leftVel = dt > 0 ? (leftY - prevLeftY) / dt : 0
   rightVel = dt > 0 ? (rightY - prevRightY) / dt : 0
 
-  // Fase de saque: la bola espera en la esquina del sacador y sale en diagonal al pulsar su tecla.
+  // Serve phase: the ball waits in the server's corner and launches diagonally on key press.
   if (serving) {
     const dir = props.currentServer
     const cornerY = getServeCornerY(dir)
@@ -361,7 +361,7 @@ function stepPhysics(dt: number): void {
     }
 
     if (armed && (srvUp || srvDown)) {
-      // Saque diagonal hacia el cuadrante opuesto del rival.
+      // Diagonal serve toward the opponent's opposite quadrant.
       const endScoreX = dir === 1 ? TABLE_W + SCORE_OUT_MARGIN : -SCORE_OUT_MARGIN
       const travelTime = Math.max(0.05, Math.abs(endScoreX - ball.x) / SERVE_VX)
       const targetY =
@@ -387,7 +387,7 @@ function stepPhysics(dt: number): void {
     return
   }
 
-  // Movimiento de la bola durante el rally.
+  // Ball movement during the rally.
   const prevX = ball.x
   ball.x += ball.vx * dt
   ball.y = clamp(ball.y + ball.vy * dt, SIDE_EDGE_MARGIN, TABLE_H - SIDE_EDGE_MARGIN)
@@ -399,7 +399,7 @@ function stepPhysics(dt: number): void {
     }
   }
 
-  // Bote en la mesa rival al 72% del recorrido.
+  // Bounce on the opponent's side of the table at 72% of travel.
   if (!ball.bounced && ballProgress() >= BOUNCE_PROGRESS) {
     ball.bounced = true
     bounceRing = { x: ball.x, y: ball.y, age: 0, duration: 0.34 }
@@ -407,7 +407,7 @@ function stepPhysics(dt: number): void {
     playTableBounce(props.muted)
   }
 
-  // Colisión con palas (comprobación de cruce continuo para evitar atravesar la pala a alta velocidad).
+  // Paddle collision (continuous crossing check to prevent tunneling at high speed).
   const hitMargin = 10
   const hitsLeft = ball.y >= leftY - hitMargin && ball.y <= leftY + PADDLE_H + hitMargin
   const hitsRight = ball.y >= rightY - hitMargin && ball.y <= rightY + PADDLE_H + hitMargin
@@ -422,7 +422,7 @@ function stepPhysics(dt: number): void {
     return
   }
 
-  // Punto cuando la bola supera la línea de fondo.
+  // Score a point when the ball passes the baseline.
   if (ball.x < -SCORE_OUT_MARGIN) {
     emit('point', 2)
     prepareServe(props.currentServer, false)
@@ -432,7 +432,7 @@ function stepPhysics(dt: number): void {
   }
 }
 
-// Genera una sola vez la capa estática: suelo de tablones de madera clara tipo Minecraft + mesa azul pixel-art.
+// Generates the static layer once: Minecraft-style light wood plank floor + pixel-art blue table.
 function buildStaticSceneCanvas(): HTMLCanvasElement {
   const off = document.createElement('canvas')
   off.width = SCENE_W
@@ -442,12 +442,12 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
 
   ctx.imageSmoothingEnabled = false
 
-  // 1) Suelo pixelado de madera clara (tablones estilo roble claro / abedul de Minecraft).
-  const T = 8 // 8x8 px por texel Minecraft
+  // 1) Pixelated light wood floor (Minecraft oak/birch plank style).
+  const T = 8 // 8x8 px per Minecraft texel
   const cols = Math.ceil(SCENE_W / T)
   const rows = Math.ceil(SCENE_H / T)
-  const plankRows = 4 // 32px de alto por tablón
-  const plankCols = 16 // 128px de ancho por tablón
+  const plankRows = 4 // 32px tall per plank
+  const plankCols = 16 // 128px wide per plank
 
   const woodMidPalette = ['#e3cea0', '#dcc493', '#e8d5aa', '#d7bc87'] as const
 
@@ -467,16 +467,16 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
       let color: string
 
       if (rowInPlank === plankRows - 1) {
-        // Ranura horizontal inferior del tablón.
+        // Bottom horizontal groove of the plank.
         color = texNoise < 0.35 ? '#ad8c57' : '#bb9b64'
       } else if (colInPlank === 0) {
-        // Junta vertical entre tablones.
+        // Vertical seam between planks.
         color = rowInPlank === 0 ? '#be9e68' : '#a88651'
       } else if (rowInPlank === 0) {
-        // Bisel superior iluminado del tablón.
+        // Highlighted top bevel of the plank.
         color = texNoise < 0.25 ? '#f5e7c3' : '#eedeb6'
       } else {
-        // Cuerpo del tablón con veta pixelada sutil.
+        // Plank body with subtle pixelated grain.
         const baseIdx = Math.floor(plankSeed * woodMidPalette.length) % woodMidPalette.length
         color = woodMidPalette[baseIdx] ?? '#e3cea0'
         if (texNoise < 0.12) {
@@ -493,7 +493,7 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
     }
   }
 
-  // Marco perimetral oscuro sutil de madera (borde de sala).
+  // Subtle dark wood perimeter trim (room border).
   ctx.fillStyle = '#6f502b'
   ctx.fillRect(0, 0, SCENE_W, 8)
   ctx.fillRect(0, SCENE_H - 8, SCENE_W, 8)
@@ -504,19 +504,19 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
   ctx.fillRect(8, 8, SCENE_W - 16, 4)
   ctx.fillRect(8, 8, 4, SCENE_H - 16)
 
-  // 2) Sombra pixelada proyectada por la mesa sobre el suelo de madera.
+  // 2) Pixelated shadow cast by the table onto the wooden floor.
   ctx.fillStyle = 'rgba(54, 34, 14, 0.38)'
   ctx.fillRect(FLOOR_X + 12, FLOOR_Y + 14, TABLE_W + 4, TABLE_H + 4)
   ctx.fillStyle = 'rgba(54, 34, 14, 0.22)'
   ctx.fillRect(FLOOR_X + 18, FLOOR_Y + 20, TABLE_W + 4, TABLE_H + 4)
 
-  // 3) Borde exterior de la mesa (estructura azul oscuro pixel).
+  // 3) Outer table border (dark blue pixel frame).
   ctx.fillStyle = '#08172e'
   ctx.fillRect(FLOOR_X - 8, FLOOR_Y - 8, TABLE_W + 16, TABLE_H + 16)
   ctx.fillStyle = '#143866'
   ctx.fillRect(FLOOR_X - 4, FLOOR_Y - 4, TABLE_W + 8, TABLE_H + 8)
 
-  // 4) Superficie azul pixel-art de la mesa con textura sutil tipo bloques.
+  // 4) Pixel-art blue table surface with subtle block texture.
   const tableCols = Math.ceil(TABLE_W / T)
   const tableRows = Math.ceil(TABLE_H / T)
   const tablePalette = ['#1b5696', '#1d5b9e', '#19518e', '#2060a6'] as const
@@ -531,33 +531,33 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
     }
   }
 
-  // Ligero bisel interior superior e inferior de la mesa.
+  // Subtle inner top and bottom table bevel.
   ctx.fillStyle = 'rgba(199, 230, 255, 0.12)'
   ctx.fillRect(FLOOR_X, FLOOR_Y, TABLE_W, 4)
   ctx.fillStyle = 'rgba(6, 22, 45, 0.22)'
   ctx.fillRect(FLOOR_X, FLOOR_Y + TABLE_H - 4, TABLE_W, 4)
 
-  // 5) Líneas blancas pixeladas reglamentarias.
+  // 5) Official pixelated white court lines.
   const lineInset = 10
   ctx.fillStyle = '#eaf6ff'
-  // Arriba y abajo
+  // Top and bottom
   ctx.fillRect(FLOOR_X + lineInset, FLOOR_Y + lineInset, TABLE_W - lineInset * 2, 6)
   ctx.fillRect(FLOOR_X + lineInset, FLOOR_Y + TABLE_H - lineInset - 6, TABLE_W - lineInset * 2, 6)
-  // Izquierda y derecha
+  // Left and right
   ctx.fillRect(FLOOR_X + lineInset, FLOOR_Y + lineInset, 6, TABLE_H - lineInset * 2)
   ctx.fillRect(FLOOR_X + TABLE_W - lineInset - 6, FLOOR_Y + lineInset, 6, TABLE_H - lineInset * 2)
 
-  // Línea central horizontal de dobles/saque.
+  // Horizontal center line for doubles/service.
   ctx.fillStyle = 'rgba(234, 246, 255, 0.72)'
   ctx.fillRect(FLOOR_X + lineInset + 6, FLOOR_Y + TABLE_H / 2 - 2, TABLE_W - (lineInset + 6) * 2, 4)
 
-  // 6) Red pixelada en el centro de la mesa.
+  // 6) Pixelated net in the center of the table.
   const netX = FLOOR_X + TABLE_W / 2
-  // Sombra de la red sobre el lado derecho
+  // Net shadow on the right side
   ctx.fillStyle = 'rgba(6, 20, 42, 0.34)'
   ctx.fillRect(netX + 4, FLOOR_Y - 4, 8, TABLE_H + 8)
 
-  // Malla pixelada (damero)
+  // Pixelated mesh (checkerboard)
   ctx.fillStyle = '#0e284c'
   ctx.fillRect(netX - 4, FLOOR_Y - 8, 8, TABLE_H + 16)
   for (let ny = FLOOR_Y - 4; ny < FLOOR_Y + TABLE_H + 4; ny += 8) {
@@ -567,11 +567,11 @@ function buildStaticSceneCanvas(): HTMLCanvasElement {
     ctx.fillRect(netX, ny + 4, 4, 4)
   }
 
-  // Cinta superior blanca de la red
+  // White top tape of the net
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(netX - 2, FLOOR_Y - 8, 4, TABLE_H + 16)
 
-  // Postes metálicos pixelados arriba y abajo
+  // Pixelated metal posts at top and bottom
   const drawNetPost = (py: number) => {
     ctx.fillStyle = '#121a26'
     ctx.fillRect(netX - 10, py, 20, 14)
@@ -598,7 +598,7 @@ function drawPixelPaddle(
   const cy = Math.round((FLOOR_Y + topY + PADDLE_H / 2) / 4) * 4
   const P = 4
 
-  // Colores por jugador (P1 azul, P2 rojo) coherentes con PlayView.
+  // Player colors (P1 blue, P2 red) matching PlayView.
   const palette = isLeft
     ? {
         outline: '#081b36',
@@ -615,12 +615,12 @@ function drawPixelPaddle(
         dot: '#bf2c2c',
       }
 
-  // Sombra proyectada por la pala.
+  // Shadow cast by the paddle.
   ctx.fillStyle = 'rgba(10, 18, 32, 0.34)'
   const bladeX = isLeft ? edgeX - 28 : edgeX - 4
   ctx.fillRect(bladeX + 4, cy - 42, 32, 88)
 
-  // Mango de madera pixel-art extendiéndose hacia el suelo exterior.
+  // Pixel-art wooden handle extending toward the outer floor.
   const handleStartX = isLeft ? bladeX - 24 : bladeX + 32
   ctx.fillStyle = '#38220d'
   ctx.fillRect(handleStartX - P, cy - 12, 28 + P, 24)
@@ -630,38 +630,38 @@ function drawPixelPaddle(
   ctx.fillRect(handleStartX, cy - 8, 24, 4)
   ctx.fillStyle = '#8c5d2a'
   ctx.fillRect(handleStartX, cy + 4, 24, 4)
-  // Pomo ligeramente más ancho al extremo del mango
+  // Slightly wider pommel at the end of the handle
   const pommelX = isLeft ? handleStartX - P : handleStartX + 20
   ctx.fillStyle = '#38220d'
   ctx.fillRect(pommelX - (isLeft ? P : 0), cy - 16, 12, 32)
   ctx.fillStyle = '#d3a163'
   ctx.fillRect(pommelX + (isLeft ? 0 : 0), cy - 12, 8, 24)
 
-  // Pala pixelada (silueta redondeada escalonada, altura exacta ~92px = hitbox).
+  // Pixelated paddle blade (stepped rounded silhouette, exact ~92px height = hitbox).
   const bx = bladeX
   const by = cy - 46
 
-  // Contorno oscuro
+  // Dark outline
   ctx.fillStyle = palette.outline
   ctx.fillRect(bx + P, by, 32 - P * 2, 92)
   ctx.fillRect(bx, by + P * 2, 32, 92 - P * 4)
 
-  // Borde/canto de madera interior
+  // Inner wood edge/rim
   ctx.fillStyle = palette.dark
   ctx.fillRect(bx + P, by + P, 32 - P * 2, 92 - P * 2)
 
-  // Goma principal
+  // Main rubber face
   ctx.fillStyle = palette.main
   ctx.fillRect(bx + P, by + P * 2, 32 - P * 2, 92 - P * 4)
   ctx.fillRect(bx + P * 2, by + P, 32 - P * 4, 92 - P * 2)
 
-  // Borde de impacto iluminado hacia el campo contrario
+  // Highlighted striking edge facing the opponent
   ctx.fillStyle = palette.light
   const strikeX = isLeft ? bx + 32 - P * 2 : bx + P
   ctx.fillRect(strikeX, by + P * 2, P, 92 - P * 4)
   ctx.fillRect(bx + P * 2, by + P, 32 - P * 4, P)
 
-  // Textura sutil de puntitos de goma
+  // Subtle rubber dimple dot texture
   ctx.fillStyle = palette.dot
   for (let gx = bx + P * 2; gx <= bx + 32 - P * 3; gx += P * 2) {
     for (let gy = by + P * 3; gy <= by + 92 - P * 4; gy += P * 3) {
@@ -675,7 +675,7 @@ function drawGoldenPixelBall(ctx: CanvasRenderingContext2D): void {
   const by = Math.round(FLOOR_Y + ball.y)
   const z = ballHeightZ()
 
-  // Estela dorada pixelada durante el rally.
+  // Pixelated golden trail during the rally.
   for (let i = 0; i < trail.length; i++) {
     const tp = trail[i]
     if (!tp) continue
@@ -690,7 +690,7 @@ function drawGoldenPixelBall(ctx: CanvasRenderingContext2D): void {
     )
   }
 
-  // Sombra de la bola sobre la mesa.
+  // Ball shadow on the table.
   const shadowW = Math.round(16 + z * 0.08)
   const shadowH = Math.round(8 + z * 0.04)
   ctx.fillStyle = 'rgba(6, 20, 42, 0.34)'
@@ -698,7 +698,7 @@ function drawGoldenPixelBall(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = 'rgba(6, 20, 42, 0.2)'
   ctx.fillRect(Math.round(bx - shadowW / 2 - 2), Math.round(by + 3 - shadowH / 2 + 2), shadowW + 4, shadowH - 4)
 
-  // Aro pixelado expansivo en el punto del bote.
+  // Expanding pixel ring at the bounce point.
   if (bounceRing) {
     const t = bounceRing.age / bounceRing.duration
     const alpha = Math.max(0, 1 - t)
@@ -711,25 +711,25 @@ function drawGoldenPixelBall(ctx: CanvasRenderingContext2D): void {
     ctx.strokeRect(Math.round(rx - rw / 2), Math.round(ry - rh / 2), rw, rh)
   }
 
-  // Bola dorada pixel-art elevada según z.
+  // Pixel-art golden ball elevated by z.
   const drawY = Math.round(by - z * 0.72)
   const r = Math.round(8 + z * 0.08) // ~8..12 px
   const p = 2
 
-  // Contorno oscuro dorado
+  // Dark gold outline
   ctx.fillStyle = '#754808'
   ctx.fillRect(bx - r, drawY - r + p, r * 2, r * 2 - p * 2)
   ctx.fillRect(bx - r + p, drawY - r, r * 2 - p * 2, r * 2)
 
-  // Sombra cálida inferior
+  // Warm bottom shading
   ctx.fillStyle = '#d49a24'
   ctx.fillRect(bx - r + p, drawY - r + p, r * 2 - p * 2, r * 2 - p * 2)
 
-  // Cuerpo dorado principal
+  // Main gold body
   ctx.fillStyle = '#f6da7a'
   ctx.fillRect(bx - r + p, drawY - r + p, r * 2 - p * 3, r * 2 - p * 3)
 
-  // Brillo especular pixelado arriba-izquierda
+  // Top-left pixel specular highlight
   ctx.fillStyle = '#fff9d9'
   ctx.fillRect(bx - r + p * 2, drawY - r + p * 2, p * 2, p * 2)
 }
@@ -846,7 +846,7 @@ onBeforeUnmount(() => {
         class="court-canvas"
         :width="SCENE_W"
         :height="SCENE_H"
-        aria-label="Pista de ping pong Golden Pong"
+        aria-label="Golden Pong table tennis court"
       ></canvas>
 
       <Transition name="callout">
@@ -856,13 +856,13 @@ onBeforeUnmount(() => {
           role="status"
           aria-live="polite"
         >
-          <p class="court-rules__title">Antes de empezar</p>
+          <p class="court-rules__title">Before You Start</p>
           <ul class="court-rules__list">
-            <li>Partida a <strong>11 puntos</strong> con <strong>2 de ventaja</strong>.</li>
-            <li><strong>2 saques</strong> por jugador (1 en 1 desde 10-10) desde la esquina.</li>
-            <li>P1: <strong>W / S</strong> · P2: <strong>↑ / ↓</strong> · Pausa: <strong>Espacio</strong></li>
+            <li>First to <strong>11 points</strong>, win by <strong>2</strong>.</li>
+            <li><strong>2 serves</strong> per player (alternating every point from 10-10) from the corner.</li>
+            <li>P1: <strong>W / S</strong> · P2: <strong>↑ / ↓</strong> · Pause: <strong>Space</strong></li>
           </ul>
-          <p class="court-rules__hint">Mueve la pala para sacar y empezar</p>
+          <p class="court-rules__hint">Move your paddle to serve and start</p>
         </div>
       </Transition>
 

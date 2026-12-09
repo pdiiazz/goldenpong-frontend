@@ -10,16 +10,16 @@ defineProps<{
 </script>
 
 <template>
-  <section class="rankings-table-wrap" aria-label="Resto del ranking">
+  <section class="rankings-table-wrap" aria-label="Rest of the rankings">
     <table class="rankings-table">
       <thead>
         <tr>
           <th scope="col" class="rankings-table__col-pos">#</th>
-          <th scope="col" class="rankings-table__col-player">Jugador</th>
+          <th scope="col" class="rankings-table__col-player">Player</th>
           <th scope="col" class="rankings-table__col-stat">
-            {{ mode === 'points' ? 'Puntos' : 'Victorias' }}
+            {{ mode === 'points' ? 'Points' : 'Wins' }}
           </th>
-          <th v-if="mode === 'wins'" scope="col" class="rankings-table__col-secondary">Derrotas</th>
+          <th v-if="mode === 'wins'" scope="col" class="rankings-table__col-secondary">Losses</th>
         </tr>
       </thead>
       <tbody>

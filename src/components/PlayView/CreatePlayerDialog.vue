@@ -60,24 +60,24 @@ async function submit() {
 
   const trimmedName = name.value.trim()
   if (!trimmedName) {
-    errorMessage.value = 'Escribe un nickname.'
+    errorMessage.value = 'Enter a nickname.'
     nameInputRef.value?.focus()
     return
   }
 
   if (!password.value.trim()) {
-    errorMessage.value = 'Escribe una credencial.'
+    errorMessage.value = 'Enter a password.'
     return
   }
 
   if (!confirmPassword.value.trim()) {
-    errorMessage.value = 'Confirma la credencial.'
+    errorMessage.value = 'Confirm the password.'
     confirmInputRef.value?.focus()
     return
   }
 
   if (password.value !== confirmPassword.value) {
-    errorMessage.value = 'Las credenciales no coinciden.'
+    errorMessage.value = 'Passwords do not match.'
     confirmInputRef.value?.focus()
     return
   }
@@ -96,12 +96,12 @@ async function submit() {
       if (typeof data === 'string' && data.trim()) {
         errorMessage.value = data.trim()
       } else if (error.response?.status === 400) {
-        errorMessage.value = 'Datos incorrectos (hasta 50 caracteres).'
+        errorMessage.value = 'Invalid input (up to 50 characters).'
       } else {
-        errorMessage.value = 'No se pudo crear el jugador.'
+        errorMessage.value = 'Could not create player.'
       }
     } else {
-      errorMessage.value = 'No se pudo crear el jugador.'
+      errorMessage.value = 'Could not create player.'
     }
   } finally {
     submitting.value = false
@@ -137,12 +137,12 @@ onBeforeUnmount(() => {
         <header class="dialog__header">
           <div class="dialog__header-text">
             <span class="dialog__eyebrow">{{ slotTitle }}</span>
-            <h2 :id="`${baseId}-title`" class="dialog__title">Crear jugador</h2>
+            <h2 :id="`${baseId}-title`" class="dialog__title">Create Player</h2>
           </div>
           <button
             type="button"
             class="dialog__close"
-            aria-label="Cerrar"
+            aria-label="Close"
             :disabled="submitting"
             @click="close"
           >
@@ -162,13 +162,13 @@ onBeforeUnmount(() => {
                 type="text"
                 maxlength="50"
                 autocomplete="username"
-                placeholder="Tu nickname"
+                placeholder="Your nickname"
                 :disabled="submitting"
               />
             </div>
 
             <div class="dialog__field">
-              <label class="dialog__label" :for="`${baseId}-password`">Credencial</label>
+              <label class="dialog__label" :for="`${baseId}-password`">Password</label>
               <div class="dialog__password-row">
                 <input
                   :id="`${baseId}-password`"
@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
                   :type="showPassword ? 'text' : 'password'"
                   maxlength="50"
                   autocomplete="new-password"
-                  placeholder="Elige una credencial"
+                  placeholder="Choose a password"
                   :disabled="submitting"
                 />
                 <button
@@ -186,14 +186,14 @@ onBeforeUnmount(() => {
                   :disabled="submitting"
                   @click="showPassword = !showPassword"
                 >
-                  {{ showPassword ? 'Ocultar' : 'Ver' }}
+                  {{ showPassword ? 'Hide' : 'Show' }}
                 </button>
               </div>
             </div>
 
             <div class="dialog__field">
               <label class="dialog__label" :for="`${baseId}-confirm-password`">
-                Confirmar credencial
+                Confirm password
               </label>
               <div class="dialog__password-row">
                 <input
@@ -204,7 +204,7 @@ onBeforeUnmount(() => {
                   :type="showConfirmPassword ? 'text' : 'password'"
                   maxlength="50"
                   autocomplete="new-password"
-                  placeholder="Repite la credencial"
+                  placeholder="Repeat password"
                   :disabled="submitting"
                 />
                 <button
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
                   :disabled="submitting"
                   @click="showConfirmPassword = !showConfirmPassword"
                 >
-                  {{ showConfirmPassword ? 'Ocultar' : 'Ver' }}
+                  {{ showConfirmPassword ? 'Hide' : 'Show' }}
                 </button>
               </div>
             </div>
@@ -222,7 +222,7 @@ onBeforeUnmount(() => {
 
             <div class="dialog__actions">
               <AppMenuButton
-                :label="submitting ? 'Creando...' : 'Crear'"
+                :label="submitting ? 'Creating...' : 'Create'"
                 type="submit"
                 size="md"
                 variant="success"

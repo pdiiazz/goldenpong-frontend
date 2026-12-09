@@ -88,7 +88,7 @@ function requestEdit() {
 
     <div class="slot__picker" :class="{ 'slot__picker--locked': isLocked }">
       <div class="slot__search">
-        <label class="slot__label" :for="inputId">Buscar por nickname o ID</label>
+        <label class="slot__label" :for="inputId">Search by nickname or ID</label>
         <div class="slot__input-wrap">
           <input
             :id="inputId"
@@ -96,14 +96,14 @@ function requestEdit() {
             class="slot__input"
             type="text"
             autocomplete="off"
-            placeholder="Escribe nickname o ID..."
+            placeholder="Type nickname or ID..."
             :disabled="!canInteract"
           />
           <button
             v-if="query && canInteract"
             type="button"
             class="slot__clear"
-            aria-label="Limpiar búsqueda"
+            aria-label="Clear search"
             @click="query = ''"
           >
             ×
@@ -113,13 +113,13 @@ function requestEdit() {
 
       <div class="slot__list-wrap">
         <div class="slot__list-box" :class="{ 'slot__list-box--locked': isLocked }">
-          <p v-if="loading" class="slot__empty">Cargando jugadores...</p>
-          <p v-else-if="loadError" class="slot__empty slot__empty--error">Lista no disponible.</p>
+          <p v-if="loading" class="slot__empty">Loading players...</p>
+          <p v-else-if="loadError" class="slot__empty slot__empty--error">List unavailable.</p>
           <p v-else-if="players.length === 0" class="slot__empty">
-            Sin jugadores de momento. Crea uno nuevo.
+            No players yet. Create a new one.
           </p>
           <p v-else-if="filteredPlayers.length === 0" class="slot__empty">
-            No se han encontrado jugadores.
+            No players found.
           </p>
           <ul v-else class="slot__results">
             <li v-for="player in filteredPlayers" :key="player.id">
@@ -140,18 +140,18 @@ function requestEdit() {
                     <span class="slot__result-id">#{{ player.id }}</span>
                   </span>
                   <span class="slot__result-stats">
-                    <span class="slot__stat-win">V {{ player.games_won }}</span>
+                    <span class="slot__stat-win">W {{ player.games_won }}</span>
                     <span class="slot__stat-sep">·</span>
-                    <span class="slot__stat-loss">D {{ player.games_lost }}</span>
+                    <span class="slot__stat-loss">L {{ player.games_lost }}</span>
                     <span class="slot__stat-sep">·</span>
                     <span class="slot__stat-pts">{{ player.total_points }} pts</span>
                   </span>
                 </span>
                 <span v-if="isTakenByOther(player)" class="slot__pill slot__pill--taken">
-                  Ya elegido
+                  Taken
                 </span>
                 <span v-else-if="isCurrentSelected(player)" class="slot__pill slot__pill--selected">
-                  Elegido
+                  Selected
                 </span>
               </button>
             </li>
@@ -159,12 +159,12 @@ function requestEdit() {
         </div>
 
         <div v-if="selected" class="slot__list-overlay" aria-hidden="true">
-          <span class="slot__list-overlay-badge">Elegido</span>
+          <span class="slot__list-overlay-badge">Selected</span>
         </div>
       </div>
 
       <AppMenuButton
-        label="+ Crear jugador"
+        label="+ Create Player"
         size="sm"
         variant="secondary"
         :disabled="!canInteract"
@@ -185,37 +185,37 @@ function requestEdit() {
           class="slot__player"
           :class="{ 'slot__player--editable': !ready }"
           :disabled="ready"
-          :title="ready ? undefined : 'Editar jugador'"
+          :title="ready ? undefined : 'Edit player'"
           @click="requestEdit"
         >
           <PlayerHead :name="selected.name" :size="48" />
           <span class="slot__player-info">
             <span class="slot__name">{{ selected.name }}</span>
             <span class="slot__stats">
-              <span class="slot__stat-win">V {{ selected.games_won }}</span>
+              <span class="slot__stat-win">W {{ selected.games_won }}</span>
               <span class="slot__stat-sep">·</span>
-              <span class="slot__stat-loss">D {{ selected.games_lost }}</span>
+              <span class="slot__stat-loss">L {{ selected.games_lost }}</span>
               <span class="slot__stat-sep">·</span>
               <span class="slot__stat-pts">{{ selected.total_points }} pts</span>
             </span>
           </span>
-          <span v-if="!ready" class="slot__edit-hint" aria-hidden="true">Editar</span>
+          <span v-if="!ready" class="slot__edit-hint" aria-hidden="true">Edit</span>
         </button>
 
         <div class="slot__actions" :class="{ 'slot__actions--single': ready }">
           <AppMenuButton
-            label="Cambiar"
+            label="Change"
             size="sm"
             variant="ghost"
             :disabled="ready"
             @click="change"
           />
-          <AppMenuButton v-if="!ready" label="Listo" size="sm" variant="success" @click="markReady" />
+          <AppMenuButton v-if="!ready" label="Ready" size="sm" variant="success" @click="markReady" />
         </div>
       </template>
 
       <p v-else class="slot__placeholder">
-        Selecciona un jugador de la lista o crea uno nuevo.
+        Select a player from the list or create a new one.
       </p>
     </div>
 
@@ -223,9 +223,9 @@ function requestEdit() {
       <div class="slot__ready-card">
         <PlayerHead :name="selected.name" :size="68" />
         <p class="slot__ready-name">{{ selected.name }}</p>
-        <p class="slot__ready-label">LISTO</p>
+        <p class="slot__ready-label">READY</p>
         <div class="slot__ready-action">
-          <AppMenuButton label="Cambiar" size="sm" variant="neutral" @click="change" />
+          <AppMenuButton label="Change" size="sm" variant="neutral" @click="change" />
         </div>
       </div>
     </div>

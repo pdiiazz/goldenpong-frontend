@@ -14,16 +14,16 @@ const router = createRouter({
       meta: { title: 'Golden Pong' },
     },
     {
-      path: '/jugar',
+      path: '/play',
       name: 'play',
       component: PlayView,
-      meta: { title: 'Jugar · Golden Pong' },
+      meta: { title: 'Play · Golden Pong' },
     },
     {
-      path: '/partida',
+      path: '/match',
       name: 'match',
       component: MatchView,
-      meta: { title: 'Partida · Golden Pong' },
+      meta: { title: 'Match · Golden Pong' },
     },
     {
       path: '/rankings',

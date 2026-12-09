@@ -4,15 +4,15 @@ import HomeMenu from '@/components/HomeView/HomeMenu.vue'
 import HomeTitle from '@/components/HomeView/HomeTitle.vue'
 
 const splashes = [
-  '¡A por el oro!',
-  '2 jugadores, 1 teclado',
-  'W/S contra las flechas',
-  'A 11 puntos, con 2 de ventaja',
-  '¡La bola no espera a nadie!',
-  'Saque, set, partido',
+  'Go for the gold!',
+  '2 players, 1 keyboard',
+  'W/S vs. Arrow keys',
+  'First to 11, win by 2',
+  'The ball waits for no one!',
+  'Serve, set, match',
 ] as const
 
-const splash: string = splashes[Math.floor(Math.random() * splashes.length)] ?? '¡A por el oro!'
+const splash: string = splashes[Math.floor(Math.random() * splashes.length)] ?? 'Go for the gold!'
 </script>
 
 <template>
@@ -25,7 +25,7 @@ const splash: string = splashes[Math.floor(Math.random() * splashes.length)] ?? 
     </div>
 
     <p class="home__corner home__corner--left">Golden Pong 1.0</p>
-    <p class="home__corner home__corner--right">Copyright Golden Pong 2026. No distribuir.</p>
+    <p class="home__corner home__corner--right">Copyright Golden Pong 2026. Do not distribute.</p>
   </main>
 </template>
 

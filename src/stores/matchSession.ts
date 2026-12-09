@@ -121,7 +121,7 @@ function writeStorage(session: StoredMatchSession): void {
   try {
     window.localStorage.setItem(ACTIVE_MATCH_STORAGE_KEY, JSON.stringify(session))
   } catch {
-    // Ignorar errores de cuota o modo privado
+    // Ignore quota or private-mode storage errors
   }
 }
 
@@ -129,13 +129,13 @@ function removeStorage(): void {
   try {
     window.localStorage.removeItem(ACTIVE_MATCH_STORAGE_KEY)
   } catch {
-    // Ignorar errores de acceso a almacenamiento
+    // Ignore storage access errors
   }
 }
 
 export const useMatchSessionStore = defineStore('matchSession', () => {
   const session = ref<StoredMatchSession | null>(null)
-  // Marca en memoria para distinguir entrada directa desde /jugar frente a recarga de /partida.
+  // In-memory flag to distinguish direct navigation from /play vs. reloading /match.
   const startedFromLobby = ref(false)
 
   const winner = computed<1 | 2 | null>(() => {

@@ -22,8 +22,8 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <header class="hud" aria-label="Marcador de partida">
-    <!-- Jugador 1 (Izquierda / Azul) -->
+  <header class="hud" aria-label="Match scoreboard">
+    <!-- Player 1 (Left / Blue) -->
     <div
       class="hud__player hud__player--p1"
       :class="{ 'hud__player--serving': currentServer === 1 && !finished }"
@@ -36,16 +36,16 @@ const emit = defineEmits<{
           <span class="hud__name" :title="player1.name">{{ player1.name }}</span>
         </div>
         <div class="hud__meta">
-          <span class="hud__keys" title="Controles Jugador 1">W / S</span>
+          <span class="hud__keys" title="Player 1 controls">W / S</span>
         </div>
       </div>
 
-      <div class="hud__score hud__score--p1" aria-label="Puntos Jugador 1">
+      <div class="hud__score hud__score--p1" aria-label="Player 1 score">
         {{ points1 }}
       </div>
     </div>
 
-    <!-- Centro: VS / estado especial + controles compactos -->
+    <!-- Center: VS / special state + compact controls -->
     <div class="hud__center">
       <span
         v-if="finished || isDeuce || matchPointPlayer !== null"
@@ -53,7 +53,7 @@ const emit = defineEmits<{
       >
         <template v-if="finished">FINAL</template>
         <template v-else-if="isDeuce">DEUCE</template>
-        <template v-else>BOLA DE PARTIDO</template>
+        <template v-else>MATCH POINT</template>
       </span>
       <span v-else class="hud__badge">VS</span>
 
@@ -62,8 +62,8 @@ const emit = defineEmits<{
           type="button"
           class="hud__ctrl-btn"
           :class="{ 'hud__ctrl-btn--muted': muted }"
-          :aria-label="muted ? 'Activar sonido' : 'Silenciar sonido'"
-          :title="muted ? 'Activar sonido' : 'Silenciar sonido'"
+          :aria-label="muted ? 'Unmute sound' : 'Mute sound'"
+          :title="muted ? 'Unmute sound' : 'Mute sound'"
           @click="emit('toggle-mute')"
         >
           <svg viewBox="0 0 16 16" class="hud__icon-svg" aria-hidden="true">
@@ -90,8 +90,8 @@ const emit = defineEmits<{
           class="hud__ctrl-btn"
           :class="{ 'hud__ctrl-btn--active': paused }"
           :disabled="finished"
-          :aria-label="paused ? 'Reanudar partida' : 'Pausar partida'"
-          title="Pausa (Espacio / Esc)"
+          :aria-label="paused ? 'Resume match' : 'Pause match'"
+          title="Pause (Space / Esc)"
           @click="emit('toggle-pause')"
         >
           <svg viewBox="0 0 16 16" class="hud__icon-svg" aria-hidden="true">
@@ -110,12 +110,12 @@ const emit = defineEmits<{
       </div>
     </div>
 
-    <!-- Jugador 2 (Derecha / Rojo) -->
+    <!-- Player 2 (Right / Red) -->
     <div
       class="hud__player hud__player--p2"
       :class="{ 'hud__player--serving': currentServer === -1 && !finished }"
     >
-      <div class="hud__score hud__score--p2" aria-label="Puntos Jugador 2">
+      <div class="hud__score hud__score--p2" aria-label="Player 2 score">
         {{ points2 }}
       </div>
 
@@ -125,7 +125,7 @@ const emit = defineEmits<{
           <span class="hud__tag hud__tag--p2">P2</span>
         </div>
         <div class="hud__meta hud__meta--right">
-          <span class="hud__keys" title="Controles Jugador 2">↑ / ↓</span>
+          <span class="hud__keys" title="Player 2 controls">↑ / ↓</span>
         </div>
       </div>
 

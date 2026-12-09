@@ -74,26 +74,26 @@ async function submit() {
   if (busy.value || !hasChanges.value) return
 
   if (!trimmedName.value) {
-    errorMessage.value = 'Escribe un nickname.'
+    errorMessage.value = 'Enter a nickname.'
     nameInputRef.value?.focus()
     return
   }
 
   if (isChangingPassword.value) {
     if (!password.value.trim()) {
-      errorMessage.value = 'La nueva credencial no puede estar vacía.'
+      errorMessage.value = 'New password cannot be empty.'
       passwordInputRef.value?.focus()
       return
     }
 
     if (!confirmPassword.value.trim()) {
-      errorMessage.value = 'Confirma la nueva credencial.'
+      errorMessage.value = 'Confirm the new password.'
       confirmInputRef.value?.focus()
       return
     }
 
     if (password.value !== confirmPassword.value) {
-      errorMessage.value = 'Las credenciales no coinciden.'
+      errorMessage.value = 'Passwords do not match.'
       confirmInputRef.value?.focus()
       return
     }
@@ -114,14 +114,14 @@ async function submit() {
       if (typeof data === 'string' && data.trim()) {
         errorMessage.value = data.trim()
       } else if (error.response?.status === 404) {
-        errorMessage.value = 'Jugador no disponible.'
+        errorMessage.value = 'Player not available.'
       } else if (error.response?.status === 400) {
-        errorMessage.value = 'Datos incorrectos (hasta 50 caracteres).'
+        errorMessage.value = 'Invalid input (up to 50 characters).'
       } else {
-        errorMessage.value = 'No se pudo actualizar el jugador.'
+        errorMessage.value = 'Could not update player.'
       }
     } else {
-      errorMessage.value = 'No se pudo actualizar el jugador.'
+      errorMessage.value = 'Could not update player.'
     }
   } finally {
     submitting.value = false
@@ -149,9 +149,9 @@ async function confirmDelete() {
     emit('deleted', props.player.id)
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {
-      errorMessage.value = 'El jugador ya no existe.'
+      errorMessage.value = 'Player no longer exists.'
     } else {
-      errorMessage.value = 'No se pudo eliminar el jugador.'
+      errorMessage.value = 'Could not delete player.'
     }
     confirmingDelete.value = false
   } finally {
@@ -189,12 +189,12 @@ onBeforeUnmount(() => {
           <header class="dialog__header">
             <div class="dialog__header-text">
               <span class="dialog__eyebrow">{{ slotTitle }}</span>
-              <h2 :id="`${baseId}-title`" class="dialog__title">Editar jugador</h2>
+              <h2 :id="`${baseId}-title`" class="dialog__title">Edit Player</h2>
             </div>
             <button
               type="button"
               class="dialog__close"
-              aria-label="Cerrar"
+              aria-label="Close"
               :disabled="busy"
               @click="close"
             >
@@ -211,9 +211,9 @@ onBeforeUnmount(() => {
                   <span class="dialog__player-id">#{{ player.id }}</span>
                 </p>
                 <p class="dialog__player-stats">
-                  <span class="dialog__stat-win">V {{ player.games_won }}</span>
+                  <span class="dialog__stat-win">W {{ player.games_won }}</span>
                   <span class="dialog__stat-sep">·</span>
-                  <span class="dialog__stat-loss">D {{ player.games_lost }}</span>
+                  <span class="dialog__stat-loss">L {{ player.games_lost }}</span>
                   <span class="dialog__stat-sep">·</span>
                   <span class="dialog__stat-pts">{{ player.total_points }} pts</span>
                 </p>
@@ -231,14 +231,14 @@ onBeforeUnmount(() => {
                   type="text"
                   maxlength="50"
                   autocomplete="username"
-                  placeholder="Tu nickname"
+                  placeholder="Your nickname"
                   :disabled="busy"
                 />
               </div>
 
               <div class="dialog__field">
                 <label class="dialog__label" :for="`${baseId}-password`">
-                  Nueva credencial <span class="dialog__optional">(opcional)</span>
+                  New password <span class="dialog__optional">(optional)</span>
                 </label>
                 <div class="dialog__password-row">
                   <input
@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
                     :type="showPassword ? 'text' : 'password'"
                     maxlength="50"
                     autocomplete="new-password"
-                    placeholder="Vacío para mantener la actual"
+                    placeholder="Leave blank to keep current"
                     :disabled="busy"
                   />
                   <button
@@ -258,14 +258,14 @@ onBeforeUnmount(() => {
                     :disabled="busy"
                     @click="showPassword = !showPassword"
                   >
-                    {{ showPassword ? 'Ocultar' : 'Ver' }}
+                    {{ showPassword ? 'Hide' : 'Show' }}
                   </button>
                 </div>
               </div>
 
               <div class="dialog__field">
                 <label class="dialog__label" :for="`${baseId}-confirm-password`">
-                  Confirmar nueva credencial
+                  Confirm new password
                 </label>
                 <div class="dialog__password-row">
                   <input
@@ -276,7 +276,7 @@ onBeforeUnmount(() => {
                     :type="showConfirmPassword ? 'text' : 'password'"
                     maxlength="50"
                     autocomplete="new-password"
-                    placeholder="Repite la nueva credencial"
+                    placeholder="Repeat new password"
                     :disabled="busy"
                   />
                   <button
@@ -285,7 +285,7 @@ onBeforeUnmount(() => {
                     :disabled="busy"
                     @click="showConfirmPassword = !showConfirmPassword"
                   >
-                    {{ showConfirmPassword ? 'Ocultar' : 'Ver' }}
+                    {{ showConfirmPassword ? 'Hide' : 'Show' }}
                   </button>
                 </div>
               </div>
@@ -294,7 +294,7 @@ onBeforeUnmount(() => {
 
               <div class="dialog__actions">
                 <AppMenuButton
-                  :label="submitting ? 'Guardando...' : 'Guardar cambios'"
+                  :label="submitting ? 'Saving...' : 'Save Changes'"
                   type="submit"
                   size="md"
                   variant="success"
@@ -306,19 +306,19 @@ onBeforeUnmount(() => {
             <div class="dialog__danger-zone">
               <div v-if="confirmingDelete" class="dialog__confirm-delete" role="alert">
                 <p class="dialog__confirm-text">
-                  ¿Eliminar a <strong>{{ player.name }}</strong>? Se desactivará y dejará de
-                  aparecer en la lista.
+                  Delete <strong>{{ player.name }}</strong>? They will be deactivated and removed
+                  from the list.
                 </p>
                 <div class="dialog__confirm-actions">
                   <AppMenuButton
-                    label="Cancelar"
+                    label="Cancel"
                     size="sm"
                     variant="ghost"
                     :disabled="deleting"
                     @click="cancelDeleteConfirm"
                   />
                   <AppMenuButton
-                    :label="deleting ? 'Eliminando...' : 'Confirmar eliminación'"
+                    :label="deleting ? 'Deleting...' : 'Confirm Delete'"
                     size="sm"
                     variant="danger"
                     :disabled="deleting"
@@ -329,7 +329,7 @@ onBeforeUnmount(() => {
 
               <AppMenuButton
                 v-else
-                label="Eliminar jugador"
+                label="Delete Player"
                 size="sm"
                 variant="danger"
                 :disabled="busy"

@@ -56,7 +56,7 @@ function handleKeydown(event: KeyboardEvent) {
 async function submit() {
   if (submitting.value) return
   if (!password.value.trim()) {
-    errorMessage.value = 'Introduce la credencial.'
+    errorMessage.value = 'Enter your password.'
     inputRef.value?.focus()
     return
   }
@@ -69,14 +69,14 @@ async function submit() {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       if (error.response?.status === 401) {
-        errorMessage.value = 'Credencial incorrecta.'
+        errorMessage.value = 'Incorrect password.'
       } else if (error.response?.status === 404) {
-        errorMessage.value = 'Jugador no disponible.'
+        errorMessage.value = 'Player not available.'
       } else {
-        errorMessage.value = 'No se pudo comprobar la credencial.'
+        errorMessage.value = 'Could not verify password.'
       }
     } else {
-      errorMessage.value = 'No se pudo comprobar la credencial.'
+      errorMessage.value = 'Could not verify password.'
     }
     password.value = ''
     await nextTick()
@@ -115,12 +115,12 @@ onBeforeUnmount(() => {
         <header class="dialog__header">
           <div class="dialog__header-text">
             <span class="dialog__eyebrow">{{ slotTitle }}</span>
-            <h2 :id="`${inputId}-title`" class="dialog__title">Verificar jugador</h2>
+            <h2 :id="`${inputId}-title`" class="dialog__title">Verify Player</h2>
           </div>
           <button
             type="button"
             class="dialog__close"
-            aria-label="Cerrar"
+            aria-label="Close"
             :disabled="submitting"
             @click="close"
           >
@@ -137,9 +137,9 @@ onBeforeUnmount(() => {
                 <span class="dialog__player-id">#{{ player.id }}</span>
               </p>
               <p class="dialog__player-stats">
-                <span class="dialog__stat-win">V {{ player.games_won }}</span>
+                <span class="dialog__stat-win">W {{ player.games_won }}</span>
                 <span class="dialog__stat-sep">·</span>
-                <span class="dialog__stat-loss">D {{ player.games_lost }}</span>
+                <span class="dialog__stat-loss">L {{ player.games_lost }}</span>
                 <span class="dialog__stat-sep">·</span>
                 <span class="dialog__stat-pts">{{ player.total_points }} pts</span>
               </p>
@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
           </div>
 
           <form class="dialog__form" @submit.prevent="submit">
-            <label class="dialog__label" :for="inputId">Credencial</label>
+            <label class="dialog__label" :for="inputId">Password</label>
             <div class="dialog__password-row">
               <input
                 :id="inputId"
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
                 :type="showPassword ? 'text' : 'password'"
                 maxlength="50"
                 autocomplete="current-password"
-                placeholder="Escribe tu credencial"
+                placeholder="Enter your password"
                 :disabled="submitting"
               />
               <button
@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
                 :disabled="submitting"
                 @click="showPassword = !showPassword"
               >
-                {{ showPassword ? 'Ocultar' : 'Ver' }}
+                {{ showPassword ? 'Hide' : 'Show' }}
               </button>
             </div>
 
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
 
             <div class="dialog__actions">
               <AppMenuButton
-                :label="submitting ? 'Comprobando...' : 'Entrar'"
+                :label="submitting ? 'Verifying...' : 'Sign In'"
                 type="submit"
                 size="md"
                 variant="success"

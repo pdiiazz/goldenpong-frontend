@@ -33,7 +33,7 @@ export function saveMutedPreference(muted: boolean): void {
   try {
     window.localStorage.setItem(MUTED_STORAGE_KEY, muted ? '1' : '0')
   } catch {
-    // Ignorar errores de almacenamiento
+    // Ignore storage errors
   }
 }
 

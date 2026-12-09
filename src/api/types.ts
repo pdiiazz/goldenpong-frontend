@@ -1,13 +1,13 @@
 export type StandingsKind = 'points' | 'wins'
 
-// Fila del ranking de puntuadores (GET /api/standings/points).
+// Points leaderboard row (GET /api/standings/points).
 export interface PointsStanding {
   position: number
   name: string
   totalPoints: number
 }
 
-// Fila del ranking de partidas ganadas (GET /api/standings/wins).
+// Wins leaderboard row (GET /api/standings/wins).
 export interface WinsStanding {
   position: number
   name: string
@@ -15,7 +15,7 @@ export interface WinsStanding {
   gamesLost: number
 }
 
-// Jugador tal y como lo devuelve el backend real (GET /api/players).
+// Player shape returned by the backend API (GET /api/players).
 export interface Player {
   id: number
   name: string
@@ -35,7 +35,7 @@ export interface UpdatePlayerPayload {
   password?: string
 }
 
-// Partida tal y como la recibe y devuelve el backend real (/api/matches).
+// Match shape accepted and returned by the backend API (/api/matches).
 export interface CreateMatchPayload {
   date: string
   player1_id: number

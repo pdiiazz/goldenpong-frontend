@@ -14,7 +14,7 @@ export const http = axios.create({
 http.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
-    // Punto único para normalizar errores HTTP del backend.
+    // Single point to normalize HTTP errors from the backend.
     return Promise.reject(error)
   },
 )

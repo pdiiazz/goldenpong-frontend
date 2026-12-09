@@ -32,12 +32,12 @@ const confirmingAbandon = ref(false)
       >
         <header class="pause-dialog__header">
           <span class="pause-dialog__eyebrow">Golden Pong</span>
-          <h2 :id="titleId" class="pause-dialog__title">Partida en Pausa</h2>
+          <h2 :id="titleId" class="pause-dialog__title">Match Paused</h2>
         </header>
 
         <div class="pause-dialog__body">
           <p v-if="restoredHint" class="pause-dialog__notice">
-            Partida recuperada donde la dejaste.
+            Match restored right where you left off.
           </p>
 
           <div class="pause-dialog__summary">
@@ -54,20 +54,20 @@ const confirmingAbandon = ref(false)
 
           <div v-if="!confirmingAbandon" class="pause-dialog__actions">
             <AppMenuButton
-              label="Reanudar"
+              label="Resume"
               size="md"
               variant="success"
               @click="emit('resume')"
             />
             <div class="pause-dialog__actions-row">
               <AppMenuButton
-                label="Reiniciar"
+                label="Restart"
                 size="md"
                 variant="primary"
                 @click="emit('restart')"
               />
               <AppMenuButton
-                label="Abandonar"
+                label="Quit Match"
                 size="md"
                 variant="danger"
                 @click="confirmingAbandon = true"
@@ -77,17 +77,17 @@ const confirmingAbandon = ref(false)
 
           <div v-else class="pause-dialog__confirm" role="alert">
             <p class="pause-dialog__confirm-text">
-              ¿Abandonar esta partida? El resultado no se guarda.
+              Quit this match? The result will not be saved.
             </p>
             <div class="pause-dialog__confirm-actions">
               <AppMenuButton
-                label="Cancelar"
+                label="Cancel"
                 size="md"
                 variant="neutral"
                 @click="confirmingAbandon = false"
               />
               <AppMenuButton
-                label="Confirmar"
+                label="Confirm"
                 size="md"
                 variant="danger"
                 @click="emit('abandon')"
@@ -95,7 +95,7 @@ const confirmingAbandon = ref(false)
             </div>
           </div>
 
-          <p class="pause-dialog__hint">Pulsa Espacio o Esc para reanudar.</p>
+          <p class="pause-dialog__hint">Press Space or Esc to resume.</p>
         </div>
       </div>
     </div>

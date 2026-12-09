@@ -89,7 +89,7 @@ src/
 ├── api/          # Axios instance & API modules (players, matches, rankings)
 ├── assets/       # Global styles, retro fonts & SVG backgrounds
 ├── components/   # UI & Canvas game components grouped by view
-├── router/       # Vue Router routes (/, /jugar, /partida, /rankings)
+├── router/       # Vue Router routes (/, /play, /match, /rankings)
 ├── stores/       # Pinia stores (active match session & persistence)
 ├── utils/        # Web Audio API sound effects & helpers
 └── views/        # Main pages (HomeView, PlayView, MatchView, RankingsView)
