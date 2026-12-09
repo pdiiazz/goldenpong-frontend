@@ -67,7 +67,7 @@ const splash: string = splashes[Math.floor(Math.random() * splashes.length)] ?? 
   color: var(--color-text);
   text-shadow: var(--text-shadow-pixel);
   letter-spacing: 0.02em;
-  max-width: min(360px, calc(100vw - 36px));
+  white-space: nowrap;
 }
 
 .home__corner--left {
@@ -85,7 +85,7 @@ const splash: string = splashes[Math.floor(Math.random() * splashes.length)] ?? 
     position: static;
     margin-top: 14px;
     text-align: center;
-    max-width: none;
+    white-space: normal;
   }
 
   .home__content {
