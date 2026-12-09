@@ -21,6 +21,7 @@ const emit = defineEmits<{
   (e: 'update:ready', ready: boolean): void
   (e: 'request-select', player: Player): void
   (e: 'request-create'): void
+  (e: 'request-edit', player: Player): void
 }>()
 
 const inputId = useId()
@@ -66,6 +67,12 @@ function change() {
 function markReady() {
   if (props.selected && !props.ready) {
     emit('update:ready', true)
+  }
+}
+
+function requestEdit() {
+  if (props.selected && !props.ready) {
+    emit('request-edit', props.selected)
   }
 }
 </script>
@@ -173,19 +180,27 @@ function markReady() {
       }"
     >
       <template v-if="selected">
-        <div class="slot__player">
+        <button
+          type="button"
+          class="slot__player"
+          :class="{ 'slot__player--editable': !ready }"
+          :disabled="ready"
+          :title="ready ? undefined : 'Editar jugador'"
+          @click="requestEdit"
+        >
           <PlayerHead :name="selected.name" :size="48" />
-          <div class="slot__player-info">
-            <p class="slot__name">{{ selected.name }}</p>
-            <p class="slot__stats">
+          <span class="slot__player-info">
+            <span class="slot__name">{{ selected.name }}</span>
+            <span class="slot__stats">
               <span class="slot__stat-win">V {{ selected.games_won }}</span>
               <span class="slot__stat-sep">·</span>
               <span class="slot__stat-loss">D {{ selected.games_lost }}</span>
               <span class="slot__stat-sep">·</span>
               <span class="slot__stat-pts">{{ selected.total_points }} pts</span>
-            </p>
-          </div>
-        </div>
+            </span>
+          </span>
+          <span v-if="!ready" class="slot__edit-hint" aria-hidden="true">Editar</span>
+        </button>
 
         <div class="slot__actions" :class="{ 'slot__actions--single': ready }">
           <AppMenuButton
@@ -640,19 +655,69 @@ function markReady() {
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
   min-width: 0;
+  padding: 8px 10px;
+  color: inherit;
+  text-align: left;
+  background: rgba(6, 22, 45, 0.34);
+  border: 2px solid transparent;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.slot__player--editable {
+  cursor: pointer;
+}
+
+.slot__player--editable:hover {
+  background: rgba(42, 111, 186, 0.35);
+  border-color: rgba(230, 195, 92, 0.65);
+}
+
+.slot__player--editable:active {
+  transform: translateY(1px);
+}
+
+.slot__player--editable:focus-visible {
+  outline: none;
+  border-color: var(--gold-title);
 }
 
 .slot__player-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
 .slot__name {
+  display: block;
   overflow: hidden;
   font-family: var(--font-minecraft);
   font-size: 22px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.slot__edit-hint {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-family: var(--font-minecraft);
+  font-size: 13px;
+  color: var(--gold-title);
+  background: rgba(10, 29, 58, 0.8);
+  border: 2px solid rgba(230, 195, 92, 0.45);
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.slot__player--editable:hover .slot__edit-hint {
+  background: rgba(16, 44, 86, 0.95);
+  border-color: var(--gold-title);
 }
 
 .slot__stats {

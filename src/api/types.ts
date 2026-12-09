@@ -30,6 +30,11 @@ export interface CreatePlayerPayload {
   password: string
 }
 
+export interface UpdatePlayerPayload {
+  name: string
+  password?: string
+}
+
 // Partida tal y como la recibe y devuelve el backend real (/api/matches).
 export interface CreateMatchPayload {
   date: string

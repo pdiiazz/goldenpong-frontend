@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { getPlayers, type Player } from '@/api'
 import CountdownOverlay from '@/components/PlayView/CountdownOverlay.vue'
 import CreatePlayerDialog from '@/components/PlayView/CreatePlayerDialog.vue'
+import EditPlayerDialog from '@/components/PlayView/EditPlayerDialog.vue'
 import PasswordDialog from '@/components/PlayView/PasswordDialog.vue'
 import PlayerSlot from '@/components/PlayView/PlayerSlot.vue'
 import AppMenuButton from '@/components/ui/AppMenuButton.vue'
@@ -26,6 +27,7 @@ const slot2OtherId = computed(() => slot1Selected.value?.id ?? null)
 
 const pendingAuth = ref<{ slot: 1 | 2; player: Player } | null>(null)
 const creatingForSlot = ref<1 | 2 | null>(null)
+const editingSlot = ref<{ slot: 1 | 2; player: Player } | null>(null)
 
 const phase = ref<'selecting' | 'countdown' | 'go'>('selecting')
 const countdown = ref(5)
@@ -77,6 +79,37 @@ function handlePlayerCreated(player: Player) {
     slot2Ready.value = false
   }
   creatingForSlot.value = null
+}
+
+function openEditDialog(slot: 1 | 2, player: Player) {
+  if ((slot === 1 && slot1Ready.value) || (slot === 2 && slot2Ready.value)) {
+    return
+  }
+  editingSlot.value = { slot, player }
+}
+
+function handlePlayerUpdated(updated: Player) {
+  players.value = players.value.map((p) => (p.id === updated.id ? updated : p))
+  if (slot1Selected.value?.id === updated.id) {
+    slot1Selected.value = updated
+  }
+  if (slot2Selected.value?.id === updated.id) {
+    slot2Selected.value = updated
+  }
+  editingSlot.value = null
+}
+
+function handlePlayerDeleted(playerId: number) {
+  players.value = players.value.filter((p) => p.id !== playerId)
+  if (slot1Selected.value?.id === playerId) {
+    slot1Selected.value = null
+    slot1Ready.value = false
+  }
+  if (slot2Selected.value?.id === playerId) {
+    slot2Selected.value = null
+    slot2Ready.value = false
+  }
+  editingSlot.value = null
 }
 
 function clearTimers() {
@@ -190,6 +223,7 @@ onBeforeUnmount(() => {
           :other-player-id="slot1OtherId"
           @request-select="(player) => openAuthDialog(1, player)"
           @request-create="openCreateDialog(1)"
+          @request-edit="(player) => openEditDialog(1, player)"
         />
 
         <div class="play__divider" aria-hidden="true">
@@ -210,6 +244,7 @@ onBeforeUnmount(() => {
           :other-player-id="slot2OtherId"
           @request-select="(player) => openAuthDialog(2, player)"
           @request-create="openCreateDialog(2)"
+          @request-edit="(player) => openEditDialog(2, player)"
         />
       </div>
 
@@ -231,6 +266,16 @@ onBeforeUnmount(() => {
       :accent="creatingForSlot === 1 ? 'p1' : 'p2'"
       @created="handlePlayerCreated"
       @close="creatingForSlot = null"
+    />
+
+    <EditPlayerDialog
+      v-if="editingSlot"
+      :player="editingSlot.player"
+      :slot-title="editingSlot.slot === 1 ? 'Jugador 1' : 'Jugador 2'"
+      :accent="editingSlot.slot === 1 ? 'p1' : 'p2'"
+      @updated="handlePlayerUpdated"
+      @deleted="handlePlayerDeleted"
+      @close="editingSlot = null"
     />
 
     <CountdownOverlay
