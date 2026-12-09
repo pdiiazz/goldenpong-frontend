@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import AppMenuButton from '@/components/ui/AppMenuButton.vue'
 import type { MatchPlayerInfo } from '@/stores/matchSession'
 
@@ -21,8 +21,36 @@ const emit = defineEmits<{
   (e: 'go-home'): void
 }>()
 
+const SAVED_TOAST_DURATION_MS = 4000
+
 const titleId = useId()
 const confettiCanvasRef = ref<HTMLCanvasElement | null>(null)
+const showSavedToast = ref(false)
+let savedToastTimer: number | undefined
+
+function clearSavedToastTimer(): void {
+  if (savedToastTimer !== undefined) {
+    window.clearTimeout(savedToastTimer)
+    savedToastTimer = undefined
+  }
+}
+
+watch(
+  () => props.saveStatus,
+  (status) => {
+    clearSavedToastTimer()
+    if (status === 'saved') {
+      showSavedToast.value = true
+      savedToastTimer = window.setTimeout(() => {
+        showSavedToast.value = false
+        savedToastTimer = undefined
+      }, SAVED_TOAST_DURATION_MS)
+    } else {
+      showSavedToast.value = false
+    }
+  },
+  { immediate: true },
+)
 
 const winnerPlayer = computed(() => (props.winner === 1 ? props.player1 : props.player2))
 const winnerAccent = computed(() => (props.winner === 1 ? 'p1' : 'p2'))
@@ -148,6 +176,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  clearSavedToastTimer()
   if (rafId) window.cancelAnimationFrame(rafId)
   window.removeEventListener('resize', resizeConfetti)
 })
@@ -209,15 +238,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div
-            v-else-if="saveStatus === 'saved'"
-            class="victory-dialog__status victory-dialog__status--saved"
-            role="status"
-          >
-            Match saved successfully.
-          </div>
-
-          <div
-            v-else
+            v-else-if="saveStatus === 'error'"
             class="victory-dialog__status victory-dialog__status--error"
             role="alert"
           >
@@ -272,6 +293,33 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+
+    <Transition name="mc-toast" appear>
+      <div
+        v-if="showSavedToast"
+        class="mc-achievement"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="mc-achievement__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 12" class="mc-achievement__crown">
+            <rect x="1" y="2" width="2" height="6" fill="#f6da7a" />
+            <rect x="7" y="1" width="2" height="7" fill="#fff4a8" />
+            <rect x="13" y="2" width="2" height="6" fill="#f6da7a" />
+            <rect x="3" y="5" width="4" height="3" fill="#e6c35c" />
+            <rect x="9" y="5" width="4" height="3" fill="#e6c35c" />
+            <rect x="1" y="8" width="14" height="3" fill="#b8871a" />
+            <rect x="3" y="8" width="2" height="2" fill="#4fa8e8" />
+            <rect x="7" y="8" width="2" height="2" fill="#e84c4c" />
+            <rect x="11" y="8" width="2" height="2" fill="#5ce08b" />
+          </svg>
+        </div>
+        <div class="mc-achievement__text">
+          <span class="mc-achievement__title">Match Saved!</span>
+          <span class="mc-achievement__subtitle">Match saved successfully</span>
+        </div>
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -453,12 +501,6 @@ onBeforeUnmount(() => {
   border-color: var(--gold-deep);
 }
 
-.victory-dialog__status--saved {
-  color: #9bf2bd;
-  background: rgba(35, 105, 70, 0.35);
-  border-color: #184a31;
-}
-
 .victory-dialog__status--error {
   display: flex;
   flex-direction: column;
@@ -505,6 +547,89 @@ onBeforeUnmount(() => {
   font-size: 21px;
 }
 
+.mc-achievement {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 268px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  pointer-events: none;
+  user-select: none;
+  background: #212121;
+  border: 3px solid #555555;
+  border-radius: 3px;
+  outline: 2px solid #0b0b0b;
+  box-shadow:
+    inset 2px 2px 0 #3a3a3a,
+    inset -2px -2px 0 #141414,
+    0 4px 0 rgba(0, 0, 0, 0.55),
+    0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.mc-achievement__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+
+.mc-achievement__crown {
+  width: 32px;
+  height: 24px;
+  filter: drop-shadow(2px 2px 0 #0b0b0b);
+}
+
+.mc-achievement__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mc-achievement__title {
+  font-family: var(--font-minecraft);
+  font-size: 16px;
+  line-height: 1.2;
+  color: #ffff55;
+  text-shadow: 2px 2px 0 #3f3f15;
+}
+
+.mc-achievement__subtitle {
+  font-family: var(--font-minecraft);
+  font-size: 14px;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.mc-toast-enter-active,
+.mc-toast-leave-active {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.mc-toast-enter-from,
+.mc-toast-leave-to {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .mc-achievement {
+    top: 12px;
+    right: 12px;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 @media (max-width: 480px) {
   .victory-dialog__actions-row {
     grid-template-columns: 1fr;
@@ -518,6 +643,16 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .victory-dialog {
     animation: none;
+  }
+
+  .mc-toast-enter-active,
+  .mc-toast-leave-active {
+    transition: opacity 0.01ms;
+  }
+
+  .mc-toast-enter-from,
+  .mc-toast-leave-to {
+    transform: none;
   }
 }
 </style>

@@ -38,9 +38,14 @@ const muted = ref(loadMutedPreference())
 const callout = ref<{ text: string; tone: 'p1' | 'p2' | 'gold' } | null>(null)
 let calloutTimer: number | undefined
 
+const MIN_SAVE_FEEDBACK_MS = 1000
+
 const finishedSummary = ref<FinishedSummary | null>(null)
 const saveStatus = ref<'saving' | 'saved' | 'error'>('saving')
 const saveError = ref<string | null>(null)
+let saveAttemptId = 0
+let minSaveTimer: number | undefined
+let isUnmounted = false
 
 const activePlayer1 = computed<MatchPlayerInfo | null>(
   () => finishedSummary.value?.player1 ?? matchSession.session?.player1 ?? null,
@@ -108,20 +113,45 @@ function abandonMatch(): void {
   router.push('/play')
 }
 
+function clearMinSaveTimer(): void {
+  if (minSaveTimer !== undefined) {
+    window.clearTimeout(minSaveTimer)
+    minSaveTimer = undefined
+  }
+}
+
+function waitRemainingMinSave(startedAt: number): Promise<void> {
+  const remaining = MIN_SAVE_FEEDBACK_MS - (performance.now() - startedAt)
+  if (remaining <= 0) return Promise.resolve()
+  return new Promise((resolve) => {
+    clearMinSaveTimer()
+    minSaveTimer = window.setTimeout(() => {
+      minSaveTimer = undefined
+      resolve()
+    }, remaining)
+  })
+}
+
 async function persistFinishedMatch(): Promise<void> {
   if (saveStatus.value === 'saved') return
   const payload = matchSession.buildCreateMatchPayload()
   if (!payload) return
 
+  const attemptId = ++saveAttemptId
+  const startedAt = performance.now()
   saveStatus.value = 'saving'
   saveError.value = null
 
   try {
     await createMatch(payload)
-    saveStatus.value = 'saved'
-    // Only clear localStorage once the backend confirms the save.
+    // Clear localStorage as soon as the backend confirms the save to prevent duplicate saves on reload.
     matchSession.clearSession()
+    await waitRemainingMinSave(startedAt)
+    if (isUnmounted || attemptId !== saveAttemptId) return
+    saveStatus.value = 'saved'
   } catch (error) {
+    await waitRemainingMinSave(startedAt)
+    if (isUnmounted || attemptId !== saveAttemptId) return
     saveStatus.value = 'error'
     if (axios.isAxiosError(error)) {
       if (typeof error.response?.data === 'string' && error.response.data.trim().length > 0) {
@@ -262,6 +292,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  isUnmounted = true
+  clearMinSaveTimer()
   clearCallout()
   window.removeEventListener('keydown', handleKeyDown)
   window.removeEventListener('blur', handleWindowBlur)
