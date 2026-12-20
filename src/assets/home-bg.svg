@@ -79,9 +79,9 @@
 
   <!-- score hint on wall -->
   <g fill="#1f5a9a" font-family="monospace" font-size="10">
-    <text x="120" y="52" fill="#1f5a9a">11</text>
+    <text x="120" y="52" fill="#1f5a9a">07</text>
     <text x="156" y="52" fill="#1f5a9a">:</text>
-    <text x="176" y="52" fill="#1f5a9a">09</text>
+    <text x="176" y="52" fill="#1f5a9a">05</text>
   </g>
 
   <!-- vignette corners -->

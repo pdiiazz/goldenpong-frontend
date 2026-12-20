@@ -858,8 +858,8 @@ onBeforeUnmount(() => {
         >
           <p class="court-rules__title">Before You Start</p>
           <ul class="court-rules__list">
-            <li>First to <strong>11 points</strong>, win by <strong>2</strong>.</li>
-            <li><strong>2 serves</strong> per player (alternating every point from 10-10) from the corner.</li>
+            <li>First to <strong>7 points</strong>, win by <strong>2</strong>.</li>
+            <li><strong>2 serves</strong> per player (alternating every point from 6-6) from the corner.</li>
             <li>P1: <strong>W / S</strong> · P2: <strong>↑ / ↓</strong> · Pause: <strong>Space</strong></li>
           </ul>
           <p class="court-rules__hint">Move your paddle to serve and start</p>

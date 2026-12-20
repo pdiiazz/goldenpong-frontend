@@ -4,8 +4,9 @@ import type { CreateMatchPayload } from '@/api'
 
 export const ACTIVE_MATCH_STORAGE_KEY = 'goldenpong:active-match'
 
-export const WINNING_POINTS = 11
+export const WINNING_POINTS = 7
 export const MIN_WIN_MARGIN = 2
+const DEUCE_THRESHOLD = WINNING_POINTS - 1
 
 export interface MatchPlayerInfo {
   id: number
@@ -41,13 +42,20 @@ export function getMatchWinner(points1: number, points2: number): 1 | 2 | null {
   return null
 }
 
+function isValidFinishedScore(points1: number, points2: number): boolean {
+  const maxPoints = Math.max(points1, points2)
+  const diff = Math.abs(points1 - points2)
+  if (maxPoints < WINNING_POINTS || diff < MIN_WIN_MARGIN) return false
+  return maxPoints === WINNING_POINTS || diff === MIN_WIN_MARGIN
+}
+
 export function getCurrentServer(
   points1: number,
   points2: number,
   firstServer: ServerSide,
 ): ServerSide {
   const total = points1 + points2
-  if (points1 >= 10 && points2 >= 10) {
+  if (points1 >= DEUCE_THRESHOLD && points2 >= DEUCE_THRESHOLD) {
     return total % 2 === 0 ? firstServer : (firstServer === 1 ? -1 : 1)
   }
   return Math.floor(total / 2) % 2 === 0 ? firstServer : (firstServer === 1 ? -1 : 1)
@@ -100,6 +108,9 @@ function parseStoredSession(raw: string | null): StoredMatchSession | null {
       : formatLocalDate()
 
     const winner = getMatchWinner(points1, points2)
+    if (winner !== null && !isValidFinishedScore(points1, points2)) {
+      return null
+    }
     const status: 'playing' | 'finished' = winner !== null ? 'finished' : 'playing'
 
     return {
@@ -155,7 +166,7 @@ export const useMatchSessionStore = defineStore('matchSession', () => {
   const isDeuce = computed(() => {
     if (!session.value) return false
     const { points1, points2 } = session.value
-    return points1 >= 10 && points2 >= 10 && points1 === points2
+    return points1 >= DEUCE_THRESHOLD && points2 >= DEUCE_THRESHOLD && points1 === points2
   })
 
   const matchPointPlayer = computed<1 | 2 | null>(() => {
